@@ -1,0 +1,35 @@
+{
+  "count": 100,
+  "distribution": {
+    "Bear": 10,
+    "Bird": 10,
+    "Cat": 10,
+    "Dog": 10,
+    "Elephant": 10,
+    "Frog": 10,
+    "Horse": 10,
+    "Lion": 10,
+    "Monkey": 10,
+    "Tiger": 10
+  },
+  "class_to_idx": {
+    "Bear": 0,
+    "Bird": 1,
+    "Cat": 2,
+    "Dog": 3,
+    "Elephant": 4,
+    "Frog": 5,
+    "Horse": 6,
+    "Lion": 7,
+    "Monkey": 8,
+    "Tiger": 9
+  },
+  "split": "train",
+  "source_modes": {
+    "RGB": 99,
+    "L": 1
+  },
+  "matched_day07": true,
+  "exact_duplicates": 0,
+  "training_approved": false
+}

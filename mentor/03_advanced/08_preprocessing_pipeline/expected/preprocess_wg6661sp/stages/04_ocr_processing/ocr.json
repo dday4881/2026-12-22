@@ -1,0 +1,36 @@
+{
+  "status": "review_required",
+  "reference": "biber A backend bibliography processor for biblatex",
+  "threshold": 145.0,
+  "source_sha256": "c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34",
+  "page_number": 1,
+  "crop_pt": [
+    175,
+    83,
+    478,
+    128
+  ],
+  "origin": "rasterized_from_text_pdf_not_scan",
+  "pipeline_included": false,
+  "results": [
+    {
+      "method": "gray",
+      "text": "biber A backend bibliography processor for biblatex",
+      "cer": 0.0,
+      "wer": 0.0,
+      "status": "recognized_review_required"
+    },
+    {
+      "method": "otsu",
+      "text": "biber A backend bibliography processor for biblatex",
+      "cer": 0.0,
+      "wer": 0.0,
+      "status": "recognized_review_required"
+    }
+  ],
+  "environment": {
+    "available": true,
+    "engine": "5.4.0.20240606",
+    "language": "eng"
+  }
+}

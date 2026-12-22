@@ -1,0 +1,2 @@
+﻿path,class_id,label,source_sha256,review_status,source_file,reason,training_approved
+images/chelsea.png,2,Cat,596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb,review_required,chelsea.png,"삼각형 귀와 수염, 눈의 형태를 원본과 대조함",False

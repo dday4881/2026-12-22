@@ -1,0 +1,9 @@
+# Python 3.11 또는 3.12, Windows 64비트
+numpy==2.3.5
+PyMuPDF==1.26.7
+beautifulsoup4==4.14.3
+openpyxl==3.1.5
+matplotlib==3.10.8
+opencv-python==4.13.0.92
+Pillow>=11,<13
+python-dotenv>=1.0,<2

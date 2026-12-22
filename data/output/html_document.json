@@ -1,0 +1,20 @@
+{
+  "file_name": "bulletin.html",
+  "title": "훈련 사진 검수 안내",
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "훈련 사진 검수 안내"
+    }
+  ],
+  "paragraphs": [
+    "훈련용 사진에서 파일명과 동물의 종류가 맞는지 확인합니다.",
+    "복수 동물이 보이거나 가려진 사진은 보류한 뒤 판단 근거를 기록합니다."
+  ],
+  "links": [],
+  "stats": {
+    "heading_count": 1,
+    "paragraph_count": 2,
+    "link_count": 0
+  }
+}

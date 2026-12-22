@@ -1,0 +1,29 @@
+[
+  {
+    "file_name": "review.xlsx",
+    "sheet_count": 1,
+    "sheets": [
+      {
+        "file_name": "review.xlsx",
+        "sheet_name": "검수 현황",
+        "max_row": 17,
+        "max_col": 4,
+        "merged_cells": [
+          "A1:D1",
+          "A17:D17",
+          "B3:C3",
+          "A3:A4",
+          "D3:D4"
+        ],
+        "merged_count": 5,
+        "headers": [
+          "12월 사진 검수 현황   |   훈련용 표본",
+          "col_2",
+          "col_3",
+          "col_4"
+        ],
+        "data_row_count": 14
+      }
+    ]
+  }
+]

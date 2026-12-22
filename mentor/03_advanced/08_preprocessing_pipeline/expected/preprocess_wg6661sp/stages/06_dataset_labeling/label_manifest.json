@@ -1,0 +1,12 @@
+[
+  {
+    "path": "images/chelsea.png",
+    "class_id": 2,
+    "label": "Cat",
+    "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "review_status": "review_required",
+    "source_file": "chelsea.png",
+    "reason": "삼각형 귀와 수염, 눈의 형태를 원본과 대조함",
+    "training_approved": false
+  }
+]

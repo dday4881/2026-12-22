@@ -1,0 +1,22 @@
+{
+  "stage": 5,
+  "status": "completed",
+  "fingerprint": "564bd9e19f5af5e5faaeb4d1b7dfb99f3100cbe7c6a75b8d78ac0b124d5def98",
+  "started_at": "2026-12-16T07:25:22.438817+00:00",
+  "dependencies": {
+    "1": "85d1c1c304efda4ab2f21b461e254a4ca7263a9e1b6611f59c87438d75019a6e"
+  },
+  "errors": [],
+  "result": {
+    "images": 1,
+    "size": 224,
+    "mode": "pad"
+  },
+  "outputs": {
+    "figures/image_hist.png": "119c7ff2701fb40f5b6d3c7677c9a20327d54da5d6ad911988882f64749c9212",
+    "figures/resize_comparison.png": "76c816e4d0b0398c034c22c5e4317abe85bea904e2347e9b79a52f260c782cb7",
+    "image_manifest.json": "bb2fc2fa7373ecfc0c5332ef48252d05752227e26e84ef0ba701fb91c8267e38",
+    "images/chelsea.png": "dcc92b5392e3e1e1ebe8f77c4842f83a8127e66bc0258ec802ae29c00c4701ef"
+  },
+  "finished_at": "2026-12-16T07:25:22.833439+00:00"
+}

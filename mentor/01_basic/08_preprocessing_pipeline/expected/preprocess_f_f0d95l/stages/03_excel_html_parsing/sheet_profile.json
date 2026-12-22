@@ -1,0 +1,13 @@
+[
+  {
+    "source_file": "iris_measurements.xlsx",
+    "sheets": [
+      {
+        "sheet": "Iris",
+        "rows": 151,
+        "columns": 5,
+        "merged": []
+      }
+    ]
+  }
+]

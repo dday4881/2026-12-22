@@ -1,0 +1,2514 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 22일 · 비정형 데이터 전처리</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f7;color:#173246;font:16px/1.75 "Malgun Gothic","Noto Sans CJK KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+main,header div,nav div{width:min(1100px,94%);margin:auto}
+header{padding:30px 0;background:#112f48;color:white}
+header small{color:#b9e7e1;font-weight:700;letter-spacing:.035em}
+h1{font-size:clamp(24px,3vw,36px);margin:6px 0;line-height:1.42}
+header p{margin:4px 0;color:#edf5ff}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid #c9d9e3;z-index:2}
+nav div{display:flex;gap:20px;overflow:auto;white-space:nowrap;padding:12px 0}
+nav a{color:#143f65;text-decoration:none;font-weight:bold;font-size:15px}
+nav a:focus,nav a:hover,a:hover{text-decoration:underline}
+a{color:#0a5f90;text-underline-offset:3px}
+article{background:#fff;border:1px solid #d1dfe7;border-radius:12px;margin:22px 0;padding:clamp(18px,3.4vw,42px)}
+[id]{scroll-margin-top:78px}
+article h1{font-size:26px;color:#143d63}article h2{font-size:22px;margin:28px 0 8px;padding-top:16px;border-top:1px solid #dbe5ec}
+article h3{font-size:18px;color:#006c63;margin:23px 0 9px}
+h2:first-child{margin:0;padding:0;border:none}
+p{margin:8px 0 12px}code{font-family:Consolas,monospace;background:#eaf2f7;color:#164978;font-size:14px;padding:2px 5px;border-radius:4px;word-break:break-word}
+pre{padding:15px 20px;background:#122e43;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+pre code{background:none;color:#f4f9ff;padding:0;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px;box-shadow:0 0 0 1px #dbe6eb}
+td,th{padding:9px 13px;text-align:left;border-bottom:1px solid #dae5ec}
+th{color:#1c4561;background:#e8f1f6}tr:nth-child(even){background:#f7fafc}
+td:first-child{white-space:nowrap}ul,ol{padding-left:25px}
+strong{color:#005e5d}li+li{margin-top:6px}
+.table{overflow-x:auto}.hint{background:#e4f5f0;padding:13px 17px;border-left:4px solid #247567}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}.toc a{text-decoration:none;font-size:15px;font-weight:700;color:#13536c;border:1px solid #c1d4dd;padding:5px 13px;border-radius:6px}.toc a:hover{background:#e7f1f6}
+@media(max-width:700px){body{font-size:15px}nav div{gap:14px}article h1{font-size:22px}article h2{font-size:20px}td,th{padding:8px}table{min-width:530px}td:first-child{white-space:normal}article{margin:14px 0}}
+@media print{nav,.toc{display:none}body,header{background:white;color:#122e43;font-size:10pt}header small,header p{color:inherit}article{border:none;break-before:page;padding:0}article:first-child{break-before:auto}pre,table{break-inside:avoid}h2,h3{break-after:avoid}pre code{color:#122e43}pre{background:#eef3f6}}
+
+thead th:first-child,tbody td:first-child{white-space:nowrap}table td{vertical-align:top}table td:nth-child(2) code{overflow-wrap:anywhere}pre{overflow-x:auto}td:nth-child(2){min-width:120px}
+aside{border-left:4px solid #23847d;padding:10px 18px;background:#ecf8f5;margin:14px 0}
+summary{color:#0c5c74;font-weight:700;cursor:pointer}details{background:#f5f9fb;border:1px solid #d8e6ed;border-radius:10px;padding:12px 16px;margin:13px 0}
+details code{color:#164066} .up{font-size:14px} .toc a{background:white}
+@media print{nav,.up,.toc{display:none}article{border:none;padding:0;break-before:page}tr,pre,details{break-inside:avoid}html{font-size:11pt}pre code{color:#000}}
+</style><style>/*day21*/.tablebox{overflow-x:auto} td,th{vertical-align:top}td:first-child{white-space:normal;min-width:6em} td code{overflow-wrap:anywhere} .jump{display:flex;gap:7px;flex-wrap:wrap;padding:8px 0 12px}.jump a{padding:6px 12px;border-radius:7px;background:#e8f4f4;text-decoration:none;font-weight:700;color:#005d5e}.jump a:hover{background:#c9e9e8;text-decoration:underline}pre{overflow-x:auto;white-space:pre}nav div{align-items:center}.note{font-weight:700;color:#046c67} @media(max-width:640px){table{min-width:570px}article{padding:14px}nav div{gap:14px}}@media print{nav,.jump{display:none}article{break-before:page}pre{white-space:pre-wrap}}</style><style>.jump{position:relative} h1{overflow-wrap:anywhere}a{overflow-wrap:anywhere}code{overflow-wrap:anywhere}.callout{background:#e6f6f5;padding:13px 16px;border-left:4px solid #137c79}.jump a:focus-visible,nav a:focus-visible{outline:3px solid #d88600}p,li{word-break:keep-all;overflow-wrap:anywhere} h2{scroll-margin-top:120px}</style></head><body><header id="start"><div><small>DAY 03　/　2026.12.22 (화)　·　수강생용　·　v3</small><h1>비정형 데이터 전처리</h1><p>문서를 검색할 수 있는 단위로 나누고, 훈련 사진의 라벨과 출처를 확인합니다.</p></div></header><nav><div><a href="#start">시작하기</a><a href="#level0">기본 20개</a><a href="#level1">중급 30개</a><a href="#level2">심화 40개</a></div></nav><main><article id="intro"><h1>12월 22일 화요일　·　비정형 데이터 전처리 · 수강생 실습</h1>
+<p><strong>비정형 데이터가 두 경로로 전달되는 과정을 실습합니다.</strong> PDF·HTML·Excel·고양이 한 장의 통합 결과는 12/23 ETL 입력입니다. 동물 사진 검수 결과는 12/29 CNN의 훈련 원천과 대조합니다. 실습 중 파일을 내려받거나 API 키를 발급받을 필요가 없습니다.</p>
+<h2>1. 난이도를 하나 선택합니다</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>경로</th>
+<th align="right">과제</th>
+<th>6교시 별도 검수</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#level0">기본</a></td>
+<td align="right">20</td>
+<td>Chelsea 1장과 검수표</td>
+</tr>
+<tr>
+<td><a href="#level1">중급</a></td>
+<td align="right">30</td>
+<td>10개 분류에서 10장씩, 총 100장</td>
+</tr>
+<tr>
+<td><a href="#level2">심화</a></td>
+<td align="right">40</td>
+<td>10개 분류에서 120장씩, 총 1,200장</td>
+</tr>
+</tbody></table></div>
+<h2>2. Git Bash와 가상환경을 준비합니다</h2>
+<p>Windows에서 압축을 짧은 경로에 풀고 이 안내서가 있는 폴더를 VS Code로 엽니다. 터미널 프로필은 Git Bash를 선택합니다. Python 3.11 또는 3.12(64비트)를 사용하세요. 처음에는 아래 명령을 실행합니다. 기존 환경은 다른 수업 패키지와 충돌할 수 있어 별도 가상환경을 권장합니다.</p>
+<pre><code class="language-bash">python --version
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+cd 01_basic
+cp -n .env.example .env
+python ../check_environment.py
+</code></pre>
+<p>중급은 <code>cd 02_intermediate</code>, 심화는 <code>cd 03_advanced</code>를 사용합니다. VS Code의 <strong>Python: Select Interpreter</strong>에서 방금 만든 .venv/Scripts/python.exe를 선택하세요. 다음에 터미널을 새로 열면 역할 폴더에서 가상환경을 활성화하고 선택한 난이도 폴더로 이동합니다. 불러오기에 실패하면 <code>python -c &quot;import sys; print(sys.executable)&quot;</code>로 인터프리터와 패키지 설치 위치를 대조하세요.</p>
+<h3>.env 사용법</h3>
+<p>기본 설정은 변경할 필요가 없습니다. 각 난이도의 common/runtime.py가 python-dotenv로 해당 난이도 폴더의 .env를 읽습니다. 셸에 설정된 값이 우선합니다. 비공개 설정은 제출하지 마세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>환경변수</th>
+<th>언제 변경하나요?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DATASETS_ROOT</td>
+<td>공통 폴더를 옮겼을 때만 지정합니다. 기본은 압축 내 semester_02_datasets입니다.</td>
+</tr>
+<tr>
+<td>SHOW_PLOTS</td>
+<td>0이면 그래프를 PNG로 저장합니다. 그래픽 창까지 보려면 지원 환경에서 1로 설정합니다.</td>
+</tr>
+<tr>
+<td>TESSERACT_CMD</td>
+<td>OCR 엔진을 설치했지만 PATH에서 찾지 못할 때 .env 예제의 #을 지우고 실제 실행 파일 위치를 적습니다.</td>
+</tr>
+</tbody></table></div>
+<h3>선택 실습 준비</h3>
+<p>난이도 폴더에서 <code>python -m pip install -r ../requirements_optional.txt</code>로 pydicom과 pytesseract를 준비합니다. 문자 인식까지 하려면 Tesseract 엔진과 영어 데이터 eng가 별도로 필요합니다. 터미널에서 <code>tesseract --list-langs</code>를 확인하거나 <code>python 04_ocr_processing/check_tesseract.py</code>로 .env에 지정한 엔진을 확인합니다. 기본 난이도의 통합 OCR은 기본값 off입니다. 보충 비교는 설치된 엔진을 직접 확인합니다. 미설치 시 전처리 결과는 저장하며 인식 상태는 not_run입니다.</p>
+<h2>3. 수업 중 실행 순서</h2>
+<p>난이도별 README의 1~8교시 표를 따라갑니다. 과제 번호의 예시 <code>20261222-I-06-01</code>은 12월 22일 중급 6교시 1번입니다. 각 번호 뒤의 지시에 따라 예외 줄을 구현으로 바꿉니다. 6교시 코드 실행 전에 Excel 검수표를 입력하고 닫습니다. 원천이나 설정을 바꾼 경우 1교시부터 다시 실행합니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>기존 단계 실행 후 추가로 실행할 명령</th>
+<th>확인할 내용</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td><code>python compare.py 2</code></td>
+<td>2단 문서의 읽기 순서와 스캔 PDF 4쪽의 텍스트 길이</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>python compare.py 3</code></td>
+<td>수식과 캐시, HTML 본문 2문단과 표 2행</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>python compare.py 4</code></td>
+<td>선명·흐림·기울임·잡음 각각 Gray와 Otsu 결과</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>python 06_dataset_labeling/vision_review.py</code></td>
+<td>난이도별 파일 검증과 사진 검수 화면</td>
+</tr>
+<tr>
+<td>6 선택</td>
+<td><code>python 06_dataset_labeling/inspect_media.py --kind all</code></td>
+<td>합성 파형, 팬텀, 교육용 DICOM, 공의 이동 영상</td>
+</tr>
+</tbody></table></div>
+<p>비교 결과는 각 교시 outputs/comparison/result.json에서 확인합니다. 문서 예제는 <a href="../practice_data/documents/README.md">practice_data/documents</a>, 사진 출처는 <a href="../practice_data/vision/README.md">practice_data/vision</a>에 있습니다. 공통 데이터 v4의 카탈로그 15종 중 8종을 조사하고 4종을 통합합니다. 다른 수업의 Dry Bean은 이 실습에 합치지 않습니다.</p>
+<h2>4. 결과 인계</h2>
+<ul>
+<li><strong>12/23</strong>　08_preprocessing_pipeline/outputs/latest.json의 run이 가리키는 폴더를 보존합니다. 12/23 수업에서 개인 결과를 사용할 때는 그 폴더 전체를 복사하고, 해당 난이도 project.json의 unstructured를 그 위치로 설정합니다. 기존 기본 입력은 보존합니다. 해시와 검수 상태가 묶여 있으므로 개별 CSV를 교체하지 마세요.</li>
+<li><strong>12/29</strong>　06_dataset_labeling/outputs/vision_review/review.html을 열어 각 클래스의 표본을 확인하고 근거를 기록합니다. ‘검수 기록 저장’으로 받은 review_notes.json을 summary.json, vision_manifest.csv와 보관합니다. 자동 검사는 의미상 정답을 보증하지 않습니다. 이미지 출처는 sources.csv에 있습니다. 12/29에 받은 Day07_data와 대조하려면 중급·심화에서 <code>python 06_dataset_labeling/vision_review.py --day07 &quot;C:/workspace/Day07_data&quot;</code>를 실행합니다. 실제 경로를 사용하세요. 훈련 폴더만 대조하며 validation·test는 원래 위치에 둡니다.</li>
+</ul>
+<p>먼저 <code>python 08_preprocessing_pipeline/verify_outputs.py</code>로 최신 결과를 검사합니다. 코드와 문서를 마치면 <code>python tests/test_pipeline.py</code>와 <code>python check_submission.py</code>를 실행합니다. 사진 근거와 추가 비교 결과는 해당 보고서에 기록하고 별도로 대조합니다. 검수표가 바뀌면 6~8교시를 재실행합니다. 데이터는 review_required 상태로 전달합니다.</p>
+</article>
+<article id="level0"><div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div><h1>Day03 · 기본 / 20개 과제</h1>
+<p><a href="#start">환경 설정</a> · <a href="#tasks0">과제별 확인 기준</a> · <a href="#own0">자율 원천 안내</a></p>
+<p><code>01_basic</code>에서 아래 명령을 한 교시씩 실행합니다. 다른 난이도의 결과는 필요하지 않습니다. 해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.
+기본 설정은 한 변 224픽셀, pad 방식, 원문 350글자, 중첩 50글자입니다. 모든 수치 예시는 공통 원천 기준입니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>안내서</th>
+<th align="right">과제 수</th>
+<th>실행 명령</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="#s00">원천 구조 분석과 품질 계획</a></td>
+<td align="right">2</td>
+<td><code>python 01_file_inspection/inspect_files.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#s01">PDF 페이지와 표 추출</a></td>
+<td align="right">3</td>
+<td><code>python 02_pdf_parsing/parse_pdf.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#s02">Excel·HTML 파싱</a></td>
+<td align="right">3</td>
+<td><code>python 03_excel_html_parsing/parse_documents.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#s03">OCR 전처리와 결과 비교</a></td>
+<td align="right">2</td>
+<td><code>python 04_ocr_processing/preprocess_ocr.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#s04">이미지 변환과 저장</a></td>
+<td align="right">3</td>
+<td><code>python 05_image_preprocessing/preprocess_image.py</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#s05">라벨 검수와 데이터셋 구성</a></td>
+<td align="right">2</td>
+<td><code>python 06_dataset_labeling/build_dataset.py</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#s06">원문 분할과 추적 검증</a></td>
+<td align="right">3</td>
+<td><code>python 07_metadata_chunking/create_chunks.py</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#s07">전처리 통합과 결과 인계</a></td>
+<td align="right">2</td>
+<td><code>python 08_preprocessing_pipeline/main.py</code></td>
+</tr>
+</tbody></table></div>
+<p>6교시 명령 전에 <code>reports/label_review.xlsx</code>의 B8~D8을 실제 이미지에 맞게 작성하고 저장한 뒤 닫습니다. 8교시는 <code>08_preprocessing_pipeline/pipeline.py</code>에 구현한 뒤 <code>main.py</code>로 실행합니다.</p>
+<h2>실행 후 검증</h2>
+<ol>
+<li><code>python 08_preprocessing_pipeline/verify_outputs.py</code>로 최신 결과의 해시, 원천·설정·코드, 교시별 증빙과 건수를 대조합니다.</li>
+<li><code>python tests/test_pipeline.py</code>로 기본 설정의 기능 테스트 44개를 실행합니다. 임시 통합 실행도 포함됩니다. 코드를 수정했다면 실제 8교시 결과도 새로 만드세요.</li>
+<li>9개 문서의 작성과 그래프 삽입을 마치고 <code>python check_submission.py</code>를 실행합니다. 수정한 검수표가 있다면 먼저 6~8교시를 다시 실행하세요.</li>
+</ol>
+<h2>제출 체크리스트</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>reports에 있는 문서</th>
+<th>채울 항목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>source_inventory.xlsx · data_quality_plan.docx</td>
+<td>분석서 C8~D15, 품질 목표와 실패 조치</td>
+</tr>
+<tr>
+<td>2~7</td>
+<td>preprocessing_design.docx</td>
+<td>PDF·Excel·HTML·OCR·Image·Chunk 설계, 실패 처리</td>
+</tr>
+<tr>
+<td>6</td>
+<td>labeling_guideline.docx · label_review.xlsx</td>
+<td>분류 기준과 실제 검수 B8~D8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>chunk_metadata_spec.xlsx · quality_assessment_report.docx</td>
+<td>명세 B8~D14, 검증 결과와 실행 그래프</td>
+</tr>
+<tr>
+<td>8</td>
+<td>preprocessing_report.docx · dataset_specification.docx</td>
+<td>최종 수치와 그래프, 버전, 제한, 재현 방법</td>
+</tr>
+</tbody></table></div>
+<p>Excel 3종의 B3·B4와 Word 6종의 표에 프로젝트·버전, 작성자·날짜 등 필수 내용을 채우고 [작성] 표시를 지웁니다. 보고서 2종에는 실제 실행 그림을 문서에 삽입합니다.</p>
+<p>제출 검사는 제공 양식의 빈칸·작성 표시, 두 보고서의 그림 삽입 여부와 최신 산출물을 확인합니다. 수치의 타당성, 근거의 충실성, 그림과 실행의 일치는 사람이 검토합니다. 통과 후에도 <code>review_required</code> 상태입니다.</p>
+<h2>공통 데이터와 보충 자료</h2>
+<p><a href="#start">실행 순서와 인계 방법</a>도 확인하세요. 2·3·4교시의 compare.py와 6교시의 vision_review.py는 기존 과제에 덧붙인 실행 예제입니다. 결과를 보고서에 기록하며 8교시 통합 건수에는 포함하지 않습니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s00"><div class="note">01_basic　/　01_file_inspection</div><h1>1교시 · 원천 구조 분석과 품질 계획</h1>
+<ul>
+<li>강의자료 6~13p, 실습 안내 13p</li>
+<li>기본 · TODO 2개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>8개 원천의 이름과 구조를 조사합니다. 다음 교시에서는 필수 4종을 중심으로 처리하고 나머지는 별도 시연에 사용합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>개별 실행의 출발점입니다. 난이도 폴더에서 <code>python ../check_environment.py</code>로 공통 데이터 15개와 패키지를 확인합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/01_file_inspection/inspect_files.py">inspect_files.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>reports/source_inventory.xlsx</code>의 C8~D15와 <code>data_quality_plan.docx</code>를 작성합니다. 양식에 별도 행이 없는 phantom.raw.gz는 필요하면 비고에 기록하세요. 품질 규칙별 목표와 실패 조치를 먼저 정합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 01_file_inspection/inspect_files.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>01_file_inspection/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>source_inventory.csv</code>의 파일명·바이트·해시를 <code>file_profile.json</code>의 detail과 연결하세요. 기본값은 조사 8건, 필수 4건입니다. Iris 151행에는 제목 1행이 들어 있습니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>공통 원천 해시가 다르면 원본을 복구하고 환경 점검부터 다시 진행하세요. 15개는 카탈로그 검증 대상 수이고 8개는 오늘 조사하는 원천 수입니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s01"><div class="note">01_basic　/　02_pdf_parsing</div><h1>2교시 · PDF 페이지와 표 추출</h1>
+<ul>
+<li>강의자료 14~23p, 실습 안내 23p</li>
+<li>기본 · TODO 3개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>텍스트는 페이지별로, 표는 행별로 보존합니다. 페이지의 원래 순서와 위치 정렬 결과를 비교한 뒤 5쪽의 표를 조사합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시의 최신 성공 결과와 제공된 biber.pdf가 필요합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/02_pdf_parsing/parse_pdf.py">parse_pdf.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-02-03</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 페이지 단위, 표 경계와 실패 기준을 먼저 적고 실행 뒤 5쪽의 읽기 순서와 추출 근거를 추가합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 02_pdf_parsing/parse_pdf.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>02_pdf_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>pdf_pages.jsonl</code> 58건과 <code>extracted_tables.csv</code> 데이터 41행을 확인합니다. <code>reading_order.json</code>과 <code>text_blocks.json</code>을 <code>figures/pdf_blocks.png</code>와 대조합니다. <code>header_footer_candidates.json</code>은 반복 문구 후보입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>쪽 번호가 어긋나면 0과 1 중 어디에서 시작하는지 확인하세요. 표 규칙은 제공 Biber 전용입니다. 글자가 비는 페이지가 있으면 원본을 확인하세요. OCR 결과가 자동 보충되지는 않습니다.</p>
+<p><code>python 02_pdf_parsing/reading_order_demo.py</code>로 두 열을 가진 가상 자료의 순서를 별도로 비교할 수 있습니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 2
+</code></pre>
+<p>두 단으로 나뉜 two_columns.pdf에서 두 번째로 읽을 문장을 먼저 적습니다. 읽기 순서를 비교하고 scan.pdf는 실제 화면과 텍스트 길이를 대조하세요. 글자 수가 0인 이유를 설계서에 적습니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s02"><div class="note">01_basic　/　03_excel_html_parsing</div><h1>3교시 · Excel·HTML 파싱</h1>
+<ul>
+<li>강의자료 24~32p, 실습 안내 32p</li>
+<li>기본 · TODO 3개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>시트 구조부터 확인하고 일반 표의 각 행을 사전으로 변환합니다. HTML에서는 탐색 메뉴와 스타일을 제거한 뒤 본문과 제목을 따로 보관합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과가 필요합니다. Excel의 Iris 시트와 저장된 HTML을 사용합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/03_excel_html_parsing/parse_documents.py">parse_documents.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-03-01</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-B-03-02</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-03-03</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>의 Excel·HTML 항목에 시트명, 제목 행, 제외한 요소와 원문 대조 결과를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 03_excel_html_parsing/parse_documents.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>03_excel_html_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>sheet_profile.json</code>과 <code>report_layout_profile.json</code>의 병합 범위를 비교하세요. <code>excel_records.jsonl</code>은 데이터 150행, <code>html_documents.jsonl</code>은 1건입니다. HTML 본문만 PDF와 함께 7교시 입력이 됩니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>헤더 오류는 시트명, 제목 행 번호, 열 이름과 순서부터 확인하세요. 빈 제목은 허용되지만 빈 본문은 7교시 품질 검사에서 거부됩니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 3
+</code></pre>
+<p>review.xlsx의 D5 수식과 계산 캐시를 대조합니다. 캐시가 비어 있으면 B5−C5로 검산하세요. bulletin.html에서 메뉴와 광고가 제외됐는지 확인하고 문단과 표를 분리한 이유를 기록합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s03"><div class="note">01_basic　/　04_ocr_processing</div><h1>4교시 · OCR 전처리와 결과 비교</h1>
+<ul>
+<li>강의자료 33~41p, 실습 안내 41p</li>
+<li>기본 · TODO 2개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>텍스트 PDF의 제목 부분을 이미지로 만든 뒤 회색 영상과 Otsu 이진 영상을 비교합니다. OCR 결과는 검색용 본문에 합치지 않습니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 Biber 첫 쪽 제목 영역을 사용합니다. <code>python 04_ocr_processing/check_tesseract.py</code>로 선택 엔진 상태를 확인할 수 있습니다. 기본은 전처리까지 필수이며 인식 설정은 off입니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/04_ocr_processing/preprocess_ocr.py">preprocess_ocr.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 자르기 영역, 밝기 변환과 임계값, 인식 상태를 기록합니다. 미실행은 사유만 쓰고 오류율을 0으로 기록하지 않습니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 04_ocr_processing/preprocess_ocr.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>04_ocr_processing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/ocr_images.png</code>와 <code>figures/ocr_hist.png</code>에서 글자가 뭉개지는지 확인합니다. <code>ocr.json</code>의 threshold는 영상에 따라 달라집니다. 인식 시 reference와 두 방식의 text, cer, wer를 대조하세요.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p><code>not_run</code>이면 reason에서 설정과 엔진·eng 언어팩을 확인하세요. <code>failed</code> 또는 <code>empty_result</code>이면 실행이 중단됩니다. 실패 폴더의 ocr.json에서 사유와 입력을 확인하고 4교시를 다시 실행합니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 4
+</code></pre>
+<p>ocr/reference.txt와 네 조건의 인식값을 비교합니다. 문자가 안 나와도 엔진 미설치와 인식 결과가 빈 경우를 구분하세요. CER는 편집거리÷기준 문자 수이며 낮을수록 기준과 비슷합니다. 실행하지 않은 경우 null입니다. 실제 결과로 전처리 방법을 선택합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s04"><div class="note">01_basic　/　05_image_preprocessing</div><h1>5교시 · 이미지 변환과 저장</h1>
+<ul>
+<li>강의자료 42~50p, 실습 안내 50p</li>
+<li>기본 · TODO 3개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>RGB로 변환한 후 직접 조정, 중앙 자르기, 여백 채우기를 비교합니다. 설정한 방식의 출력만 데이터 후보로 저장합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 chelsea.png를 사용합니다. 기본 모드는 pad이고 한 변은 224픽셀입니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/05_image_preprocessing/preprocess_image.py">preprocess_image.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-B-05-03</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 입력·출력 모양, 선택 방식과 근거, 그래프 관찰 내용을 남깁니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 05_image_preprocessing/preprocess_image.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>05_image_preprocessing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/resize_comparison.png</code>에서 비율과 손실 영역을, <code>figures/image_hist.png</code>에서 색상 분포를 확인합니다. <code>image_manifest.json</code>의 shape는 [224, 224, 3], dtype은 uint8입니다. <code>images/chelsea.png</code>를 직접 엽니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>지원하지 않는 방식 오류가 나면 resize와 crop이 배열을 즉시 반환하는지 확인하세요. 색이 바뀌면 입력·저장 시 채널 순서를, 크기가 바뀌면 너비와 높이의 순서를 확인하세요.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s05"><div class="note">01_basic　/　06_dataset_labeling</div><h1>6교시 · 라벨 검수와 데이터셋 구성</h1>
+<ul>
+<li>강의자료 51~58p, 실습 안내 58p</li>
+<li>기본 · TODO 2개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p><code>reports/label_review.xlsx</code>에서 A8 파일명을 유지하고 B8에 <code>2 / Cat</code>, C8에 이미지에서 관찰한 근거, D8에 <code>review_required</code>를 입력합니다. 저장하고 Excel을 닫은 뒤 실행하세요.</p>
+<h2>1. 시작 전 확인</h2>
+<p>5교시 결과가 있어야 합니다. 5교시의 <code>images/chelsea.png</code>를 실제로 열어 확인하고 먼저 검수표를 작성합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/06_dataset_labeling/build_dataset.py">build_dataset.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-06-01</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-06-02</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. 검수 전 <code>labeling_guideline.docx</code>에 분류 기준과 모호한 이미지 처리 방식을 정의합니다. B8~D8 외에도 검수표 B3·B4에 프로젝트와 작성자를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/build_dataset.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>06_dataset_labeling/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>labels.csv</code>의 번호·이름·근거·상태를 입력과 대조합니다. <code>label_manifest.json</code>과 <code>figures/labels.png</code>도 확인합니다. 공통 실습은 후보 1건, 학습 승인 false입니다. excluded는 후보 수에서 빠집니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>B8<del>D8의 공백이나 [작성]은 중단 사유입니다. 7행 제목과 A8을 보존하세요. 짝이 맞지 않으면 분류표 0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger를 대조합니다. 검수표를 다시 저장했다면 6</del>8교시를 재실행합니다.</p>
+<p>선택 시연은 <code>python 06_dataset_labeling/inspect_media.py --kind all</code>입니다. 합성 신호·팬텀·DICOM·MP4의 형식만 확인합니다. DICOM과 동영상은 선택 패키지 및 디코더 상태에 따라 결과가 다릅니다.</p>
+<h2>동물 사진 검수</h2>
+<p>기본은 Chelsea 한 장과 검수표를 대조합니다.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/vision_review.py
+</code></pre>
+<p>동물 분류 번호는 12/29와 같습니다.</p>
+<p>0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger</p>
+<ol>
+<li>이 교시의 outputs/vision_review에서 summary.json을 열어 원본의 색상 모드별 수와 클래스별 수를 확인하세요. L은 회색조입니다. 원천을 보존하고 읽을 때만 RGB로 변환합니다.</li>
+<li>review.html을 열어 각 분류에서 한 장 이상 골라 사진과 표시된 라벨을 대조합니다. 가려짐과 복수 대상은 보류하고 판단 근거를 남깁니다.</li>
+<li>검수 기록 저장을 누르고 내려받은 review_notes.json을 보관하세요. 미검수 항목과 보류 항목을 나누어 보고서에 기록합니다. 새로 고치면 화면 입력이 초기화됩니다.</li>
+<li>12/23에는 이 폴더를 합치지 않습니다. 검수 보류와 승인 여부를 유지합니다. 12/29 대조 방법은 역할 폴더 README에 있습니다.</li>
+</ol>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s06"><div class="note">01_basic　/　07_metadata_chunking</div><h1>7교시 · 원문 분할과 추적 검증</h1>
+<ul>
+<li>강의자료 59~68p, 실습 안내 68p</li>
+<li>기본 · TODO 3개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>PDF와 HTML 원문을 문자 단위로 분할하고 각 구간을 원문에 다시 대입해 검증합니다. 표·이미지·라벨은 별도 결과로 유지합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>2~6교시의 최신 결과가 모두 필요합니다. 검수표 수정 후에는 반드시 6교시부터 다시 실행합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/07_metadata_chunking/create_chunks.py">create_chunks.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-B-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-B-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>chunk_metadata_spec.xlsx</code> B8~D14에 필드·규칙·실행 근거를 적습니다. <code>preprocessing_design.docx</code>를 갱신하고 <code>quality_assessment_report.docx</code>에 검사 결과와 이번 실행 그래프를 삽입합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 07_metadata_chunking/create_chunks.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>07_metadata_chunking/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p>기본값에서 <code>documents.jsonl</code> 59건, <code>chunks.jsonl</code> 427건입니다. <code>quality_report.json</code>에서 empty_chunks와 trace_errors가 0인지 살펴보고 <code>validation_results.csv</code>와 <code>figures/chunk_lengths.png</code>를 대조합니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>여백을 삭제한 문자열을 저장하면 위치가 맞지 않습니다. 크기 350, 중첩 50일 때 충분히 긴 원문의 시작은 0, 300, 600입니다. 중첩은 0 이상이고 크기보다 작아야 합니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="s07"><div class="note">01_basic　/　08_preprocessing_pipeline</div><h1>8교시 · 전처리 통합과 결과 인계</h1>
+<ul>
+<li>강의자료 69~77p, 실습 안내 77p</li>
+<li>기본 · TODO 2개 · <a href="#level0">난이도별 실행 순서</a> · <a href="#tasks0">과제 목록</a></li>
+</ul>
+<p>기존 연습 결과를 재사용하지 않고 1~7교시 함수를 새 폴더에서 차례로 호출합니다. 품질 조건을 만족한 실행만 내보내고 산출물 검증까지 진행합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1~7교시의 코드, 이번 교시의 pipeline.py, 검수표가 필요합니다. 8교시 명령은 main.py에서 시작합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="01_basic/08_preprocessing_pipeline/pipeline.py">pipeline.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-08-01</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-08-02</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_report.docx</code>에 실행 폴더, 건수와 이번 실행의 <code>figures/pipeline_counts.png</code>를 삽입합니다. <code>dataset_specification.docx</code>에는 경로·필드·제한·재현 절차를 남기고 12월 23일 ETL에서 검토할 사항을 구분합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>01_basic</code> 폴더를 열고 실행하세요. 구현 파일은 pipeline.py이며 실행 진입점은 main.py입니다.</p>
+<pre><code class="language-bash">python 08_preprocessing_pipeline/main.py
+python 08_preprocessing_pipeline/verify_outputs.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>08_preprocessing_pipeline/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>preprocessing_manifest.json</code>에서 단계 7개와 출력 해시를 확인합니다. <code>quality_report.json</code>, <code>documents.jsonl</code>, <code>chunks.jsonl</code>, <code>extracted_tables.csv</code>, <code>excel_records.jsonl</code>, <code>images/</code>, <code>labels.csv</code>를 확인하세요. 검증 성공 표시는 verified_review_required입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>해시가 다르면 기록 파일을 고치지 말고 코드·원천·검수표·최신 실행 이름을 대조하세요. 실패한 실행은 인계하지 않습니다. 코드 수정 후 main.py부터 다시 실행합니다.</p>
+<p>공통 데이터로 <code>python tests/test_pipeline.py</code>를 실행하고 44개 검사 결과를 확인합니다. 문서 작성이 끝나면 <code>python check_submission.py</code>로 제출 형식을 점검합니다. 테스트가 임시 폴더에 만든 결과는 인계하지 않습니다.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="tasks0"><h1>기본 · TODO 20개</h1>
+<p>해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.</p>
+<h2>1교시 · <a href="#s00">원천 구조 분석과 품질 계획</a></h2>
+<p><a href="01_basic/01_file_inspection/inspect_files.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>2교시 · <a href="#s01">PDF 페이지와 표 추출</a></h2>
+<p><a href="01_basic/02_pdf_parsing/parse_pdf.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-02-03</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3교시 · <a href="#s02">Excel·HTML 파싱</a></h2>
+<p><a href="01_basic/03_excel_html_parsing/parse_documents.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-03-01</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-B-03-02</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-03-03</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>4교시 · <a href="#s03">OCR 전처리와 결과 비교</a></h2>
+<p><a href="01_basic/04_ocr_processing/preprocess_ocr.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+</tbody></table></div>
+<h2>5교시 · <a href="#s04">이미지 변환과 저장</a></h2>
+<p><a href="01_basic/05_image_preprocessing/preprocess_image.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-B-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-B-05-03</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>6교시 · <a href="#s05">라벨 검수와 데이터셋 구성</a></h2>
+<p><a href="01_basic/06_dataset_labeling/build_dataset.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-06-01</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-06-02</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>7교시 · <a href="#s06">원문 분할과 추적 검증</a></h2>
+<p><a href="01_basic/07_metadata_chunking/create_chunks.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-B-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-B-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+</tbody></table></div>
+<h2>8교시 · <a href="#s07">전처리 통합과 결과 인계</a></h2>
+<p><a href="01_basic/08_preprocessing_pipeline/pipeline.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-B-08-01</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-B-08-02</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+</tbody></table></div>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="own0"><h1>직접 수집한 데이터 사용</h1>
+<p>기본 실습 완료 후 추가 실습으로 권장합니다. 원천 사용권·개인정보 여부를 검토하세요. 실제 원천 파일을 <code>data/raw/own/</code>에 복사합니다(파일명/해시 중복 금지). <code>project.json</code>의 <code>extra_sources</code>에 아래 형태로 추가합니다.</p>
+<pre><code class="language-json">{&quot;path&quot;:&quot;실제파일.pdf&quot;,&quot;source_url&quot;:&quot;실제 원천 URL&quot;,&quot;license&quot;:&quot;실제 이용조건&quot;,&quot;usage_review&quot;:&quot;education_allowed&quot;}
+</code></pre>
+<p><code>include_defaults=false</code>면 공통 PDF/HTML/Excel/이미지 대신 등록한 원천만 처리합니다. 공통 데이터 카탈로그는 계속 사용합니다. 미검토 자료는 <code>review_required</code>로 표시하고 공개/학습/운영 승인으로 간주하지 마세요. 권리 없는 데이터 사용 금지.</p>
+<ul>
+<li><code>.pdf</code>: 페이지별 텍스트. 암호/손상 PDF 중단. 빈 텍스트는 OCR 검토로 실패 기록; 본 Pipeline은 OCR 본문을 자동 합치지 않음. Biber 표 좌표 규칙은 정확히 동일한 Biber SHA-256에만 적용.</li>
+<li><code>.html</code>/<code>.htm</code>: 저장된 HTML만 처리. script/style/nav/footer 제외, main/article/body 선택. 결과 사람이 대조.</li>
+<li><code>.xlsx</code>: 추가로 <code>sheet</code>, <code>header_row</code>(1부터), <code>headers</code>(순서까지 실제 헤더와 동일한 배열)를 입력합니다. 한 파일에서 지정한 일반 표만 처리. 병합 보고서는 구조 조사 및 검토, 수식 캐시는 계산값 검증 필요.</li>
+<li><code>.png</code>/<code>.jpg</code>/<code>.jpeg</code>: 3채널 uint8 PNG로 변환. 라벨을 filename으로 추측하지 않습니다. <code>reports/label_review.xlsx</code> 7행 헤더 아래에 해당 원천 파일명을 행으로 추가(설명 문구 위에 행 삽입), B열은 12/29 분류 번호와 이름(예시 2 / Cat) 중 실제 해당 Class, C열 근거, D열 review_required/reviewed/excluded. 해당하지 않으면 B열을 비우고 review_required. 전체 분류표는 common/runtime.py의 CLASS_NAMES에서 확인합니다. 12/29에 전달할 때는 순서를 유지하세요.</li>
+<li><code>project.json</code> 저장 후 1교시부터 재실행. 기존 실행 폴더는 보존하고 latest가 다른 버전이면 다음 교시에서 중단합니다. 실제 결과 기준으로 Word/Excel을 새로 작성합니다.</li>
+<li>원천 경로 또는 파일 내용·설정이 변경되면 새로운 검증이 필요. OCR/영상 등 선택 시연을 통합 결과에 섞지 않습니다.</li>
+</ul>
+<h2>공통 실습과 구분</h2>
+<p>기본 설정의 44개 테스트와 9종 문서 제출 검사를 마친 뒤 별도 복사본에서 진행합니다. 공통 이미지가 포함되면 검수표 8행을 유지합니다. 추가 이미지는 9행부터 입력합니다. 제외한 라벨은 후보 수에서 빠집니다. 공통 자료와 다른 입력의 건수는 직접 해석하세요.</p>
+<div class="jump"><a href="#s00">1교시</a><a href="#s01">2교시</a><a href="#s02">3교시</a><a href="#s03">4교시</a><a href="#s04">5교시</a><a href="#s05">6교시</a><a href="#s06">7교시</a><a href="#s07">8교시</a><a href="#tasks0">과제 목록</a><a href="#own0">자율 데이터</a></div></article>
+<article id="level1"><div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div><h1>Day03 · 중급 / 30개 과제</h1>
+<p><a href="#start">환경 설정</a> · <a href="#tasks1">과제별 확인 기준</a> · <a href="#own1">자율 원천 안내</a></p>
+<p><code>02_intermediate</code>에서 아래 명령을 한 교시씩 실행합니다. 다른 난이도의 결과는 필요하지 않습니다. 해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.
+기본 설정은 한 변 224픽셀, pad 방식, 원문 350글자, 중첩 50글자입니다. 모든 수치 예시는 공통 원천 기준입니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>안내서</th>
+<th align="right">과제 수</th>
+<th>실행 명령</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="#s10">원천 구조 분석과 품질 계획</a></td>
+<td align="right">3</td>
+<td><code>python 01_file_inspection/inspect_files.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#s11">PDF 페이지와 표 추출</a></td>
+<td align="right">4</td>
+<td><code>python 02_pdf_parsing/parse_pdf.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#s12">Excel·HTML 파싱</a></td>
+<td align="right">5</td>
+<td><code>python 03_excel_html_parsing/parse_documents.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#s13">OCR 전처리와 결과 비교</a></td>
+<td align="right">3</td>
+<td><code>python 04_ocr_processing/preprocess_ocr.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#s14">이미지 변환과 저장</a></td>
+<td align="right">4</td>
+<td><code>python 05_image_preprocessing/preprocess_image.py</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#s15">라벨 검수와 데이터셋 구성</a></td>
+<td align="right">3</td>
+<td><code>python 06_dataset_labeling/build_dataset.py</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#s16">원문 분할과 추적 검증</a></td>
+<td align="right">5</td>
+<td><code>python 07_metadata_chunking/create_chunks.py</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#s17">전처리 통합과 결과 인계</a></td>
+<td align="right">3</td>
+<td><code>python 08_preprocessing_pipeline/main.py</code></td>
+</tr>
+</tbody></table></div>
+<p>6교시 명령 전에 <code>reports/label_review.xlsx</code>의 B8~D8을 실제 이미지에 맞게 작성하고 저장한 뒤 닫습니다. 8교시는 <code>08_preprocessing_pipeline/pipeline.py</code>에 구현한 뒤 <code>main.py</code>로 실행합니다.</p>
+<h2>실행 후 검증</h2>
+<ol>
+<li><code>python 08_preprocessing_pipeline/verify_outputs.py</code>로 최신 결과의 해시, 원천·설정·코드, 교시별 증빙과 건수를 대조합니다.</li>
+<li><code>python tests/test_pipeline.py</code>로 기본 설정의 기능 테스트 44개를 실행합니다. 임시 통합 실행도 포함됩니다. 코드를 수정했다면 실제 8교시 결과도 새로 만드세요.</li>
+<li>9개 문서의 작성과 그래프 삽입을 마치고 <code>python check_submission.py</code>를 실행합니다. 수정한 검수표가 있다면 먼저 6~8교시를 다시 실행하세요.</li>
+</ol>
+<h2>제출 체크리스트</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>reports에 있는 문서</th>
+<th>채울 항목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>source_inventory.xlsx · data_quality_plan.docx</td>
+<td>분석서 C8~D15, 품질 목표와 실패 조치</td>
+</tr>
+<tr>
+<td>2~7</td>
+<td>preprocessing_design.docx</td>
+<td>PDF·Excel·HTML·OCR·Image·Chunk 설계, 실패 처리</td>
+</tr>
+<tr>
+<td>6</td>
+<td>labeling_guideline.docx · label_review.xlsx</td>
+<td>분류 기준과 실제 검수 B8~D8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>chunk_metadata_spec.xlsx · quality_assessment_report.docx</td>
+<td>명세 B8~D14, 검증 결과와 실행 그래프</td>
+</tr>
+<tr>
+<td>8</td>
+<td>preprocessing_report.docx · dataset_specification.docx</td>
+<td>최종 수치와 그래프, 버전, 제한, 재현 방법</td>
+</tr>
+</tbody></table></div>
+<p>Excel 3종의 B3·B4와 Word 6종의 표에 프로젝트·버전, 작성자·날짜 등 필수 내용을 채우고 [작성] 표시를 지웁니다. 보고서 2종에는 실제 실행 그림을 문서에 삽입합니다.</p>
+<p>제출 검사는 제공 양식의 빈칸·작성 표시, 두 보고서의 그림 삽입 여부와 최신 산출물을 확인합니다. 수치의 타당성, 근거의 충실성, 그림과 실행의 일치는 사람이 검토합니다. 통과 후에도 <code>review_required</code> 상태입니다.</p>
+<h2>공통 데이터와 보충 자료</h2>
+<p><a href="#start">실행 순서와 인계 방법</a>도 확인하세요. 2·3·4교시의 compare.py와 6교시의 vision_review.py는 기존 과제에 덧붙인 실행 예제입니다. 결과를 보고서에 기록하며 8교시 통합 건수에는 포함하지 않습니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s10"><div class="note">02_intermediate　/　01_file_inspection</div><h1>1교시 · 원천 구조 분석과 품질 계획</h1>
+<ul>
+<li>강의자료 6~13p, 실습 안내 13p</li>
+<li>중급 · TODO 3개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>8개 원천의 이름과 구조를 조사합니다. 다음 교시에서는 필수 4종을 중심으로 처리하고 나머지는 별도 시연에 사용합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>개별 실행의 출발점입니다. 난이도 폴더에서 <code>python ../check_environment.py</code>로 공통 데이터 15개와 패키지를 확인합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/01_file_inspection/inspect_files.py">inspect_files.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-01-03</td>
+<td>시트별 행과 열의 범위 기록하기</td>
+<td>file_profile.json에서 Iris가 151행, 5열인지 보세요. 헤더 한 행이 포함됩니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>reports/source_inventory.xlsx</code>의 C8~D15와 <code>data_quality_plan.docx</code>를 작성합니다. 양식에 별도 행이 없는 phantom.raw.gz는 필요하면 비고에 기록하세요. 품질 규칙별 목표와 실패 조치를 먼저 정합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 01_file_inspection/inspect_files.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>01_file_inspection/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>source_inventory.csv</code>의 파일명·바이트·해시를 <code>file_profile.json</code>의 detail과 연결하세요. 기본값은 조사 8건, 필수 4건입니다. Iris 151행에는 제목 1행이 들어 있습니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>공통 원천 해시가 다르면 원본을 복구하고 환경 점검부터 다시 진행하세요. 15개는 카탈로그 검증 대상 수이고 8개는 오늘 조사하는 원천 수입니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s11"><div class="note">02_intermediate　/　02_pdf_parsing</div><h1>2교시 · PDF 페이지와 표 추출</h1>
+<ul>
+<li>강의자료 14~23p, 실습 안내 23p</li>
+<li>중급 · TODO 4개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>텍스트는 페이지별로, 표는 행별로 보존합니다. 페이지의 원래 순서와 위치 정렬 결과를 비교한 뒤 5쪽의 표를 조사합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시의 최신 성공 결과와 제공된 biber.pdf가 필요합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/02_pdf_parsing/parse_pdf.py">parse_pdf.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-03</td>
+<td>텍스트 블록과 좌표 묶기</td>
+<td>text_blocks.json의 bbox 순서가 왼쪽·위·오른쪽·아래인지 보고 그림의 사각형과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-04</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 페이지 단위, 표 경계와 실패 기준을 먼저 적고 실행 뒤 5쪽의 읽기 순서와 추출 근거를 추가합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 02_pdf_parsing/parse_pdf.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>02_pdf_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>pdf_pages.jsonl</code> 58건과 <code>extracted_tables.csv</code> 데이터 41행을 확인합니다. <code>reading_order.json</code>과 <code>text_blocks.json</code>을 <code>figures/pdf_blocks.png</code>와 대조합니다. <code>header_footer_candidates.json</code>은 반복 문구 후보입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>쪽 번호가 어긋나면 0과 1 중 어디에서 시작하는지 확인하세요. 표 규칙은 제공 Biber 전용입니다. 글자가 비는 페이지가 있으면 원본을 확인하세요. OCR 결과가 자동 보충되지는 않습니다.</p>
+<p><code>python 02_pdf_parsing/reading_order_demo.py</code>로 두 열을 가진 가상 자료의 순서를 별도로 비교할 수 있습니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 2
+</code></pre>
+<p>두 단으로 나뉜 two_columns.pdf에서 두 번째로 읽을 문장을 먼저 적습니다. 읽기 순서를 비교하고 scan.pdf는 실제 화면과 텍스트 길이를 대조하세요. 글자 수가 0인 이유를 설계서에 적습니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s12"><div class="note">02_intermediate　/　03_excel_html_parsing</div><h1>3교시 · Excel·HTML 파싱</h1>
+<ul>
+<li>강의자료 24~32p, 실습 안내 32p</li>
+<li>중급 · TODO 5개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>시트 구조부터 확인하고 일반 표의 각 행을 사전으로 변환합니다. HTML에서는 탐색 메뉴와 스타일을 제거한 뒤 본문과 제목을 따로 보관합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과가 필요합니다. Excel의 Iris 시트와 저장된 HTML을 사용합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/03_excel_html_parsing/parse_documents.py">parse_documents.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-03-01</td>
+<td>일반 표와 병합 양식 구분하기</td>
+<td>sheet_profile.json과 report_layout_profile.json에서 merged의 차이를 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-02</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-I-03-03</td>
+<td>제목과 행 값을 정확히 연결하기</td>
+<td>excel_records.jsonl에서 첫 행 values에 다섯 필드가 있고 species가 원본과 일치하는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-04</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-05</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>의 Excel·HTML 항목에 시트명, 제목 행, 제외한 요소와 원문 대조 결과를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 03_excel_html_parsing/parse_documents.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>03_excel_html_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>sheet_profile.json</code>과 <code>report_layout_profile.json</code>의 병합 범위를 비교하세요. <code>excel_records.jsonl</code>은 데이터 150행, <code>html_documents.jsonl</code>은 1건입니다. HTML 본문만 PDF와 함께 7교시 입력이 됩니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>헤더 오류는 시트명, 제목 행 번호, 열 이름과 순서부터 확인하세요. 빈 제목은 허용되지만 빈 본문은 7교시 품질 검사에서 거부됩니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 3
+</code></pre>
+<p>review.xlsx의 D5 수식과 계산 캐시를 대조합니다. 캐시가 비어 있으면 B5−C5로 검산하세요. bulletin.html에서 메뉴와 광고가 제외됐는지 확인하고 문단과 표를 분리한 이유를 기록합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s13"><div class="note">02_intermediate　/　04_ocr_processing</div><h1>4교시 · OCR 전처리와 결과 비교</h1>
+<ul>
+<li>강의자료 33~41p, 실습 안내 41p</li>
+<li>중급 · TODO 3개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>텍스트 PDF의 제목 부분을 이미지로 만든 뒤 회색 영상과 Otsu 이진 영상을 비교합니다. OCR 결과는 검색용 본문에 합치지 않습니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 Biber 첫 쪽 제목 영역을 사용합니다. <code>python 04_ocr_processing/check_tesseract.py</code>로 선택 엔진 상태를 확인할 수 있습니다. 인식 설정은 auto입니다. 엔진이 없어도 인식 함수 과제까지 작성합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/04_ocr_processing/preprocess_ocr.py">preprocess_ocr.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+<tr>
+<td>20261222-I-04-03</td>
+<td>영문 제목 인식하고 공백 정리하기</td>
+<td>ocr.json에서 gray와 otsu의 text를 reference와 비교하세요. 미설치는 not_run입니다. 실제 엔진이 없어도 코드 작성과 모의 테스트는 진행하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 자르기 영역, 밝기 변환과 임계값, 인식 상태를 기록합니다. 미실행은 사유만 쓰고 오류율을 0으로 기록하지 않습니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 04_ocr_processing/preprocess_ocr.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>04_ocr_processing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/ocr_images.png</code>와 <code>figures/ocr_hist.png</code>에서 글자가 뭉개지는지 확인합니다. <code>ocr.json</code>의 threshold는 영상에 따라 달라집니다. 인식 시 reference와 두 방식의 text, cer, wer를 대조하세요.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p><code>not_run</code>이면 reason에서 설정과 엔진·eng 언어팩을 확인하세요. <code>failed</code> 또는 <code>empty_result</code>이면 실행이 중단됩니다. 실패 폴더의 ocr.json에서 사유와 입력을 확인하고 4교시를 다시 실행합니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 4
+</code></pre>
+<p>ocr/reference.txt와 네 조건의 인식값을 비교합니다. 문자가 안 나와도 엔진 미설치와 인식 결과가 빈 경우를 구분하세요. CER는 편집거리÷기준 문자 수이며 낮을수록 기준과 비슷합니다. 실행하지 않은 경우 null입니다. 실제 결과로 전처리 방법을 선택합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s14"><div class="note">02_intermediate　/　05_image_preprocessing</div><h1>5교시 · 이미지 변환과 저장</h1>
+<ul>
+<li>강의자료 42~50p, 실습 안내 50p</li>
+<li>중급 · TODO 4개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>RGB로 변환한 후 직접 조정, 중앙 자르기, 여백 채우기를 비교합니다. 설정한 방식의 출력만 데이터 후보로 저장합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 chelsea.png를 사용합니다. 기본 모드는 pad이고 한 변은 224픽셀입니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/05_image_preprocessing/preprocess_image.py">preprocess_image.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-I-05-03</td>
+<td>가운데 정사각형을 잘라 반환하기</td>
+<td>resize_comparison.png에서 crop의 비율과 사라진 좌우 가장자리를 원본과 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-05-04</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 입력·출력 모양, 선택 방식과 근거, 그래프 관찰 내용을 남깁니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 05_image_preprocessing/preprocess_image.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>05_image_preprocessing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/resize_comparison.png</code>에서 비율과 손실 영역을, <code>figures/image_hist.png</code>에서 색상 분포를 확인합니다. <code>image_manifest.json</code>의 shape는 [224, 224, 3], dtype은 uint8입니다. <code>images/chelsea.png</code>를 직접 엽니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>지원하지 않는 방식 오류가 나면 resize와 crop이 배열을 즉시 반환하는지 확인하세요. 색이 바뀌면 입력·저장 시 채널 순서를, 크기가 바뀌면 너비와 높이의 순서를 확인하세요.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s15"><div class="note">02_intermediate　/　06_dataset_labeling</div><h1>6교시 · 라벨 검수와 데이터셋 구성</h1>
+<ul>
+<li>강의자료 51~58p, 실습 안내 58p</li>
+<li>중급 · TODO 3개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p><code>reports/label_review.xlsx</code>에서 A8 파일명을 유지하고 B8에 <code>2 / Cat</code>, C8에 이미지에서 관찰한 근거, D8에 <code>review_required</code>를 입력합니다. 저장하고 Excel을 닫은 뒤 실행하세요.</p>
+<h2>1. 시작 전 확인</h2>
+<p>5교시 결과가 있어야 합니다. 5교시의 <code>images/chelsea.png</code>를 실제로 열어 확인하고 먼저 검수표를 작성합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/06_dataset_labeling/build_dataset.py">build_dataset.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-06-01</td>
+<td>같은 파일에 대한 중복 검수 차단하기</td>
+<td>검수표 복사본에서 같은 파일명 행을 두 번 넣으면 거부되어야 합니다. 원본에는 한 행만 유지하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-06-02</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-06-03</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. 검수 전 <code>labeling_guideline.docx</code>에 분류 기준과 모호한 이미지 처리 방식을 정의합니다. B8~D8 외에도 검수표 B3·B4에 프로젝트와 작성자를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/build_dataset.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>06_dataset_labeling/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>labels.csv</code>의 번호·이름·근거·상태를 입력과 대조합니다. <code>label_manifest.json</code>과 <code>figures/labels.png</code>도 확인합니다. 공통 실습은 후보 1건, 학습 승인 false입니다. excluded는 후보 수에서 빠집니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>B8<del>D8의 공백이나 [작성]은 중단 사유입니다. 7행 제목과 A8을 보존하세요. 짝이 맞지 않으면 분류표 0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger를 대조합니다. 검수표를 다시 저장했다면 6</del>8교시를 재실행합니다.</p>
+<p>선택 시연은 <code>python 06_dataset_labeling/inspect_media.py --kind all</code>입니다. 합성 신호·팬텀·DICOM·MP4의 형식만 확인합니다. DICOM과 동영상은 선택 패키지 및 디코더 상태에 따라 결과가 다릅니다.</p>
+<h2>동물 사진 검수</h2>
+<p>중급은 클래스마다 ImageID 순으로 10장씩 총 100장을 대조합니다.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/vision_review.py
+</code></pre>
+<p>동물 분류 번호는 12/29와 같습니다.</p>
+<p>0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger</p>
+<ol>
+<li>이 교시의 outputs/vision_review에서 summary.json을 열어 원본의 색상 모드별 수와 클래스별 수를 확인하세요. L은 회색조입니다. 원천을 보존하고 읽을 때만 RGB로 변환합니다.</li>
+<li>review.html을 열어 각 분류에서 한 장 이상 골라 사진과 표시된 라벨을 대조합니다. 가려짐과 복수 대상은 보류하고 판단 근거를 남깁니다.</li>
+<li>검수 기록 저장을 누르고 내려받은 review_notes.json을 보관하세요. 미검수 항목과 보류 항목을 나누어 보고서에 기록합니다. 새로 고치면 화면 입력이 초기화됩니다.</li>
+<li>12/23에는 이 폴더를 합치지 않습니다. 검수 보류와 승인 여부를 유지합니다. 12/29 대조 방법은 역할 폴더 README에 있습니다.</li>
+</ol>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s16"><div class="note">02_intermediate　/　07_metadata_chunking</div><h1>7교시 · 원문 분할과 추적 검증</h1>
+<ul>
+<li>강의자료 59~68p, 실습 안내 68p</li>
+<li>중급 · TODO 5개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>PDF와 HTML 원문을 문자 단위로 분할하고 각 구간을 원문에 다시 대입해 검증합니다. 표·이미지·라벨은 별도 결과로 유지합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>2~6교시의 최신 결과가 모두 필요합니다. 검수표 수정 후에는 반드시 6교시부터 다시 실행합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/07_metadata_chunking/create_chunks.py">create_chunks.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-04</td>
+<td>중복 ID와 내용 오류 모으기</td>
+<td>크기가 정확히 size인 조각은 허용합니다. 같은 조각을 두 번 넣은 테스트와 공백 테스트에서 오류 목록을 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-07-05</td>
+<td>조각을 원문으로 역추적하기</td>
+<td>해시나 본문 한 글자를 바꾸거나 끝을 원문보다 크게 한 테스트에서 검사가 실패해야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>chunk_metadata_spec.xlsx</code> B8~D14에 필드·규칙·실행 근거를 적습니다. <code>preprocessing_design.docx</code>를 갱신하고 <code>quality_assessment_report.docx</code>에 검사 결과와 이번 실행 그래프를 삽입합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 07_metadata_chunking/create_chunks.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>07_metadata_chunking/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p>기본값에서 <code>documents.jsonl</code> 59건, <code>chunks.jsonl</code> 427건입니다. <code>quality_report.json</code>에서 empty_chunks와 trace_errors가 0인지 살펴보고 <code>validation_results.csv</code>와 <code>figures/chunk_lengths.png</code>를 대조합니다. <code>chunk_comparison.csv</code>에서 중첩 50을 고정하고 크기 200·350·500의 조각 수를 비교하세요.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>여백을 삭제한 문자열을 저장하면 위치가 맞지 않습니다. 크기 350, 중첩 50일 때 충분히 긴 원문의 시작은 0, 300, 600입니다. 중첩은 0 이상이고 크기보다 작아야 합니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="s17"><div class="note">02_intermediate　/　08_preprocessing_pipeline</div><h1>8교시 · 전처리 통합과 결과 인계</h1>
+<ul>
+<li>강의자료 69~77p, 실습 안내 77p</li>
+<li>중급 · TODO 3개 · <a href="#level1">난이도별 실행 순서</a> · <a href="#tasks1">과제 목록</a></li>
+</ul>
+<p>기존 연습 결과를 재사용하지 않고 1~7교시 함수를 새 폴더에서 차례로 호출합니다. 품질 조건을 만족한 실행만 내보내고 산출물 검증까지 진행합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1~7교시의 코드, 이번 교시의 pipeline.py, 검수표가 필요합니다. 8교시 명령은 main.py에서 시작합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="02_intermediate/08_preprocessing_pipeline/pipeline.py">pipeline.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-08-01</td>
+<td>최종 파일과 이미지 폴더 내보내기</td>
+<td>최종 폴더에 images/chelsea.png와 documents.jsonl이 모두 있고 stages에도 대응 파일이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-I-08-02</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-08-03</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_report.docx</code>에 실행 폴더, 건수와 이번 실행의 <code>figures/pipeline_counts.png</code>를 삽입합니다. <code>dataset_specification.docx</code>에는 경로·필드·제한·재현 절차를 남기고 12월 23일 ETL에서 검토할 사항을 구분합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>02_intermediate</code> 폴더를 열고 실행하세요. 구현 파일은 pipeline.py이며 실행 진입점은 main.py입니다.</p>
+<pre><code class="language-bash">python 08_preprocessing_pipeline/main.py
+python 08_preprocessing_pipeline/verify_outputs.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>08_preprocessing_pipeline/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>preprocessing_manifest.json</code>에서 단계 7개와 출력 해시를 확인합니다. <code>quality_report.json</code>, <code>documents.jsonl</code>, <code>chunks.jsonl</code>, <code>extracted_tables.csv</code>, <code>excel_records.jsonl</code>, <code>images/</code>, <code>labels.csv</code>를 확인하세요. 검증 성공 표시는 verified_review_required입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>해시가 다르면 기록 파일을 고치지 말고 코드·원천·검수표·최신 실행 이름을 대조하세요. 실패한 실행은 인계하지 않습니다. 코드 수정 후 main.py부터 다시 실행합니다.</p>
+<p>공통 데이터로 <code>python tests/test_pipeline.py</code>를 실행하고 44개 검사 결과를 확인합니다. 문서 작성이 끝나면 <code>python check_submission.py</code>로 제출 형식을 점검합니다. 테스트가 임시 폴더에 만든 결과는 인계하지 않습니다.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="tasks1"><h1>중급 · TODO 30개</h1>
+<p>해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.</p>
+<h2>1교시 · <a href="#s10">원천 구조 분석과 품질 계획</a></h2>
+<p><a href="02_intermediate/01_file_inspection/inspect_files.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-01-03</td>
+<td>시트별 행과 열의 범위 기록하기</td>
+<td>file_profile.json에서 Iris가 151행, 5열인지 보세요. 헤더 한 행이 포함됩니다.</td>
+</tr>
+</tbody></table></div>
+<h2>2교시 · <a href="#s11">PDF 페이지와 표 추출</a></h2>
+<p><a href="02_intermediate/02_pdf_parsing/parse_pdf.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-03</td>
+<td>텍스트 블록과 좌표 묶기</td>
+<td>text_blocks.json의 bbox 순서가 왼쪽·위·오른쪽·아래인지 보고 그림의 사각형과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-02-04</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3교시 · <a href="#s12">Excel·HTML 파싱</a></h2>
+<p><a href="02_intermediate/03_excel_html_parsing/parse_documents.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-03-01</td>
+<td>일반 표와 병합 양식 구분하기</td>
+<td>sheet_profile.json과 report_layout_profile.json에서 merged의 차이를 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-02</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-I-03-03</td>
+<td>제목과 행 값을 정확히 연결하기</td>
+<td>excel_records.jsonl에서 첫 행 values에 다섯 필드가 있고 species가 원본과 일치하는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-04</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-03-05</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>4교시 · <a href="#s13">OCR 전처리와 결과 비교</a></h2>
+<p><a href="02_intermediate/04_ocr_processing/preprocess_ocr.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+<tr>
+<td>20261222-I-04-03</td>
+<td>영문 제목 인식하고 공백 정리하기</td>
+<td>ocr.json에서 gray와 otsu의 text를 reference와 비교하세요. 미설치는 not_run입니다. 실제 엔진이 없어도 코드 작성과 모의 테스트는 진행하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>5교시 · <a href="#s14">이미지 변환과 저장</a></h2>
+<p><a href="02_intermediate/05_image_preprocessing/preprocess_image.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-I-05-03</td>
+<td>가운데 정사각형을 잘라 반환하기</td>
+<td>resize_comparison.png에서 crop의 비율과 사라진 좌우 가장자리를 원본과 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-05-04</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>6교시 · <a href="#s15">라벨 검수와 데이터셋 구성</a></h2>
+<p><a href="02_intermediate/06_dataset_labeling/build_dataset.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-06-01</td>
+<td>같은 파일에 대한 중복 검수 차단하기</td>
+<td>검수표 복사본에서 같은 파일명 행을 두 번 넣으면 거부되어야 합니다. 원본에는 한 행만 유지하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-06-02</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-06-03</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+</tbody></table></div>
+<h2>7교시 · <a href="#s16">원문 분할과 추적 검증</a></h2>
+<p><a href="02_intermediate/07_metadata_chunking/create_chunks.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+<tr>
+<td>20261222-I-07-04</td>
+<td>중복 ID와 내용 오류 모으기</td>
+<td>크기가 정확히 size인 조각은 허용합니다. 같은 조각을 두 번 넣은 테스트와 공백 테스트에서 오류 목록을 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-I-07-05</td>
+<td>조각을 원문으로 역추적하기</td>
+<td>해시나 본문 한 글자를 바꾸거나 끝을 원문보다 크게 한 테스트에서 검사가 실패해야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>8교시 · <a href="#s17">전처리 통합과 결과 인계</a></h2>
+<p><a href="02_intermediate/08_preprocessing_pipeline/pipeline.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-I-08-01</td>
+<td>최종 파일과 이미지 폴더 내보내기</td>
+<td>최종 폴더에 images/chelsea.png와 documents.jsonl이 모두 있고 stages에도 대응 파일이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-I-08-02</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-I-08-03</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+</tbody></table></div>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="own1"><h1>직접 수집한 데이터 사용</h1>
+<p>기본 실습 완료 후 추가 실습으로 권장합니다. 원천 사용권·개인정보 여부를 검토하세요. 실제 원천 파일을 <code>data/raw/own/</code>에 복사합니다(파일명/해시 중복 금지). <code>project.json</code>의 <code>extra_sources</code>에 아래 형태로 추가합니다.</p>
+<pre><code class="language-json">{&quot;path&quot;:&quot;실제파일.pdf&quot;,&quot;source_url&quot;:&quot;실제 원천 URL&quot;,&quot;license&quot;:&quot;실제 이용조건&quot;,&quot;usage_review&quot;:&quot;education_allowed&quot;}
+</code></pre>
+<p><code>include_defaults=false</code>면 공통 PDF/HTML/Excel/이미지 대신 등록한 원천만 처리합니다. 공통 데이터 카탈로그는 계속 사용합니다. 미검토 자료는 <code>review_required</code>로 표시하고 공개/학습/운영 승인으로 간주하지 마세요. 권리 없는 데이터 사용 금지.</p>
+<ul>
+<li><code>.pdf</code>: 페이지별 텍스트. 암호/손상 PDF 중단. 빈 텍스트는 OCR 검토로 실패 기록; 본 Pipeline은 OCR 본문을 자동 합치지 않음. Biber 표 좌표 규칙은 정확히 동일한 Biber SHA-256에만 적용.</li>
+<li><code>.html</code>/<code>.htm</code>: 저장된 HTML만 처리. script/style/nav/footer 제외, main/article/body 선택. 결과 사람이 대조.</li>
+<li><code>.xlsx</code>: 추가로 <code>sheet</code>, <code>header_row</code>(1부터), <code>headers</code>(순서까지 실제 헤더와 동일한 배열)를 입력합니다. 한 파일에서 지정한 일반 표만 처리. 병합 보고서는 구조 조사 및 검토, 수식 캐시는 계산값 검증 필요.</li>
+<li><code>.png</code>/<code>.jpg</code>/<code>.jpeg</code>: 3채널 uint8 PNG로 변환. 라벨을 filename으로 추측하지 않습니다. <code>reports/label_review.xlsx</code> 7행 헤더 아래에 해당 원천 파일명을 행으로 추가(설명 문구 위에 행 삽입), B열은 12/29 분류 번호와 이름(예시 2 / Cat) 중 실제 해당 Class, C열 근거, D열 review_required/reviewed/excluded. 해당하지 않으면 B열을 비우고 review_required. 전체 분류표는 common/runtime.py의 CLASS_NAMES에서 확인합니다. 12/29에 전달할 때는 순서를 유지하세요.</li>
+<li><code>project.json</code> 저장 후 1교시부터 재실행. 기존 실행 폴더는 보존하고 latest가 다른 버전이면 다음 교시에서 중단합니다. 실제 결과 기준으로 Word/Excel을 새로 작성합니다.</li>
+<li>원천 경로 또는 파일 내용·설정이 변경되면 새로운 검증이 필요. OCR/영상 등 선택 시연을 통합 결과에 섞지 않습니다.</li>
+</ul>
+<h2>공통 실습과 구분</h2>
+<p>기본 설정의 44개 테스트와 9종 문서 제출 검사를 마친 뒤 별도 복사본에서 진행합니다. 공통 이미지가 포함되면 검수표 8행을 유지합니다. 추가 이미지는 9행부터 입력합니다. 제외한 라벨은 후보 수에서 빠집니다. 공통 자료와 다른 입력의 건수는 직접 해석하세요.</p>
+<div class="jump"><a href="#s10">1교시</a><a href="#s11">2교시</a><a href="#s12">3교시</a><a href="#s13">4교시</a><a href="#s14">5교시</a><a href="#s15">6교시</a><a href="#s16">7교시</a><a href="#s17">8교시</a><a href="#tasks1">과제 목록</a><a href="#own1">자율 데이터</a></div></article>
+<article id="level2"><div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div><h1>Day03 · 심화 / 40개 과제</h1>
+<p><a href="#start">환경 설정</a> · <a href="#tasks2">과제별 확인 기준</a> · <a href="#own2">자율 원천 안내</a></p>
+<p><code>03_advanced</code>에서 아래 명령을 한 교시씩 실행합니다. 다른 난이도의 결과는 필요하지 않습니다. 해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.
+기본 설정은 한 변 224픽셀, pad 방식, 원문 350글자, 중첩 50글자입니다. 모든 수치 예시는 공통 원천 기준입니다.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>안내서</th>
+<th align="right">과제 수</th>
+<th>실행 명령</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="#s20">원천 구조 분석과 품질 계획</a></td>
+<td align="right">4</td>
+<td><code>python 01_file_inspection/inspect_files.py</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#s21">PDF 페이지와 표 추출</a></td>
+<td align="right">5</td>
+<td><code>python 02_pdf_parsing/parse_pdf.py</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#s22">Excel·HTML 파싱</a></td>
+<td align="right">6</td>
+<td><code>python 03_excel_html_parsing/parse_documents.py</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#s23">OCR 전처리와 결과 비교</a></td>
+<td align="right">4</td>
+<td><code>python 04_ocr_processing/preprocess_ocr.py</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#s24">이미지 변환과 저장</a></td>
+<td align="right">6</td>
+<td><code>python 05_image_preprocessing/preprocess_image.py</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#s25">라벨 검수와 데이터셋 구성</a></td>
+<td align="right">4</td>
+<td><code>python 06_dataset_labeling/build_dataset.py</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#s26">원문 분할과 추적 검증</a></td>
+<td align="right">7</td>
+<td><code>python 07_metadata_chunking/create_chunks.py</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#s27">전처리 통합과 결과 인계</a></td>
+<td align="right">4</td>
+<td><code>python 08_preprocessing_pipeline/main.py</code></td>
+</tr>
+</tbody></table></div>
+<p>6교시 명령 전에 <code>reports/label_review.xlsx</code>의 B8~D8을 실제 이미지에 맞게 작성하고 저장한 뒤 닫습니다. 8교시는 <code>08_preprocessing_pipeline/pipeline.py</code>에 구현한 뒤 <code>main.py</code>로 실행합니다.</p>
+<h2>실행 후 검증</h2>
+<ol>
+<li><code>python 08_preprocessing_pipeline/verify_outputs.py</code>로 최신 결과의 해시, 원천·설정·코드, 교시별 증빙과 건수를 대조합니다.</li>
+<li><code>python tests/test_pipeline.py</code>로 기본 설정의 기능 테스트 44개를 실행합니다. 임시 통합 실행도 포함됩니다. 코드를 수정했다면 실제 8교시 결과도 새로 만드세요.</li>
+<li>9개 문서의 작성과 그래프 삽입을 마치고 <code>python check_submission.py</code>를 실행합니다. 수정한 검수표가 있다면 먼저 6~8교시를 다시 실행하세요.</li>
+</ol>
+<h2>제출 체크리스트</h2>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>교시</th>
+<th>reports에 있는 문서</th>
+<th>채울 항목</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>source_inventory.xlsx · data_quality_plan.docx</td>
+<td>분석서 C8~D15, 품질 목표와 실패 조치</td>
+</tr>
+<tr>
+<td>2~7</td>
+<td>preprocessing_design.docx</td>
+<td>PDF·Excel·HTML·OCR·Image·Chunk 설계, 실패 처리</td>
+</tr>
+<tr>
+<td>6</td>
+<td>labeling_guideline.docx · label_review.xlsx</td>
+<td>분류 기준과 실제 검수 B8~D8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>chunk_metadata_spec.xlsx · quality_assessment_report.docx</td>
+<td>명세 B8~D14, 검증 결과와 실행 그래프</td>
+</tr>
+<tr>
+<td>8</td>
+<td>preprocessing_report.docx · dataset_specification.docx</td>
+<td>최종 수치와 그래프, 버전, 제한, 재현 방법</td>
+</tr>
+</tbody></table></div>
+<p>Excel 3종의 B3·B4와 Word 6종의 표에 프로젝트·버전, 작성자·날짜 등 필수 내용을 채우고 [작성] 표시를 지웁니다. 보고서 2종에는 실제 실행 그림을 문서에 삽입합니다.</p>
+<p>제출 검사는 제공 양식의 빈칸·작성 표시, 두 보고서의 그림 삽입 여부와 최신 산출물을 확인합니다. 수치의 타당성, 근거의 충실성, 그림과 실행의 일치는 사람이 검토합니다. 통과 후에도 <code>review_required</code> 상태입니다.</p>
+<h2>공통 데이터와 보충 자료</h2>
+<p><a href="#start">실행 순서와 인계 방법</a>도 확인하세요. 2·3·4교시의 compare.py와 6교시의 vision_review.py는 기존 과제에 덧붙인 실행 예제입니다. 결과를 보고서에 기록하며 8교시 통합 건수에는 포함하지 않습니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s20"><div class="note">03_advanced　/　01_file_inspection</div><h1>1교시 · 원천 구조 분석과 품질 계획</h1>
+<ul>
+<li>강의자료 6~13p, 실습 안내 13p</li>
+<li>심화 · TODO 4개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>8개 원천의 이름과 구조를 조사합니다. 다음 교시에서는 필수 4종을 중심으로 처리하고 나머지는 별도 시연에 사용합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>개별 실행의 출발점입니다. 난이도 폴더에서 <code>python ../check_environment.py</code>로 공통 데이터 15개와 패키지를 확인합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/01_file_inspection/inspect_files.py">inspect_files.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-01-03</td>
+<td>시트별 행과 열의 범위 기록하기</td>
+<td>file_profile.json에서 Iris가 151행, 5열인지 보세요. 헤더 한 행이 포함됩니다.</td>
+</tr>
+<tr>
+<td>20261222-A-01-04</td>
+<td>등록 해시와 다른 파일 거부하기</td>
+<td>정상 파일은 조사 결과가 남아야 합니다. 별도 테스트에서 등록값만 바꾸면 예외가 나야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>reports/source_inventory.xlsx</code>의 C8~D15와 <code>data_quality_plan.docx</code>를 작성합니다. 양식에 별도 행이 없는 phantom.raw.gz는 필요하면 비고에 기록하세요. 품질 규칙별 목표와 실패 조치를 먼저 정합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 01_file_inspection/inspect_files.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>01_file_inspection/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>source_inventory.csv</code>의 파일명·바이트·해시를 <code>file_profile.json</code>의 detail과 연결하세요. 기본값은 조사 8건, 필수 4건입니다. Iris 151행에는 제목 1행이 들어 있습니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>공통 원천 해시가 다르면 원본을 복구하고 환경 점검부터 다시 진행하세요. 15개는 카탈로그 검증 대상 수이고 8개는 오늘 조사하는 원천 수입니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s21"><div class="note">03_advanced　/　02_pdf_parsing</div><h1>2교시 · PDF 페이지와 표 추출</h1>
+<ul>
+<li>강의자료 14~23p, 실습 안내 23p</li>
+<li>심화 · TODO 5개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>텍스트는 페이지별로, 표는 행별로 보존합니다. 페이지의 원래 순서와 위치 정렬 결과를 비교한 뒤 5쪽의 표를 조사합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시의 최신 성공 결과와 제공된 biber.pdf가 필요합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/02_pdf_parsing/parse_pdf.py">parse_pdf.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-03</td>
+<td>텍스트 블록과 좌표 묶기</td>
+<td>text_blocks.json의 bbox 순서가 왼쪽·위·오른쪽·아래인지 보고 그림의 사각형과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-04</td>
+<td>Biber 표의 행과 열 복원하기</td>
+<td>extracted_tables.csv에서 두 열의 헤더와 데이터 41행을 확인하세요. x가 320인 단어는 오른쪽입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-02-05</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 페이지 단위, 표 경계와 실패 기준을 먼저 적고 실행 뒤 5쪽의 읽기 순서와 추출 근거를 추가합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 02_pdf_parsing/parse_pdf.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>02_pdf_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>pdf_pages.jsonl</code> 58건과 <code>extracted_tables.csv</code> 데이터 41행을 확인합니다. <code>reading_order.json</code>과 <code>text_blocks.json</code>을 <code>figures/pdf_blocks.png</code>와 대조합니다. <code>header_footer_candidates.json</code>은 반복 문구 후보입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>쪽 번호가 어긋나면 0과 1 중 어디에서 시작하는지 확인하세요. 표 규칙은 제공 Biber 전용입니다. 글자가 비는 페이지가 있으면 원본을 확인하세요. OCR 결과가 자동 보충되지는 않습니다.</p>
+<p><code>python 02_pdf_parsing/reading_order_demo.py</code>로 두 열을 가진 가상 자료의 순서를 별도로 비교할 수 있습니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 2
+</code></pre>
+<p>두 단으로 나뉜 two_columns.pdf에서 두 번째로 읽을 문장을 먼저 적습니다. 읽기 순서를 비교하고 scan.pdf는 실제 화면과 텍스트 길이를 대조하세요. 글자 수가 0인 이유를 설계서에 적습니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s22"><div class="note">03_advanced　/　03_excel_html_parsing</div><h1>3교시 · Excel·HTML 파싱</h1>
+<ul>
+<li>강의자료 24~32p, 실습 안내 32p</li>
+<li>심화 · TODO 6개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>시트 구조부터 확인하고 일반 표의 각 행을 사전으로 변환합니다. HTML에서는 탐색 메뉴와 스타일을 제거한 뒤 본문과 제목을 따로 보관합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과가 필요합니다. Excel의 Iris 시트와 저장된 HTML을 사용합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/03_excel_html_parsing/parse_documents.py">parse_documents.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-03-01</td>
+<td>일반 표와 병합 양식 구분하기</td>
+<td>sheet_profile.json과 report_layout_profile.json에서 merged의 차이를 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-02</td>
+<td>설정한 워크시트 확인하기</td>
+<td>Iris 시트는 읽히고, 테스트에서 존재하지 않는 시트를 지정하면 중단되어야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-03-03</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-03-04</td>
+<td>제목과 행 값을 정확히 연결하기</td>
+<td>excel_records.jsonl에서 첫 행 values에 다섯 필드가 있고 species가 원본과 일치하는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-05</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-06</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>의 Excel·HTML 항목에 시트명, 제목 행, 제외한 요소와 원문 대조 결과를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 03_excel_html_parsing/parse_documents.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>03_excel_html_parsing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>sheet_profile.json</code>과 <code>report_layout_profile.json</code>의 병합 범위를 비교하세요. <code>excel_records.jsonl</code>은 데이터 150행, <code>html_documents.jsonl</code>은 1건입니다. HTML 본문만 PDF와 함께 7교시 입력이 됩니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>헤더 오류는 시트명, 제목 행 번호, 열 이름과 순서부터 확인하세요. 빈 제목은 허용되지만 빈 본문은 7교시 품질 검사에서 거부됩니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 3
+</code></pre>
+<p>review.xlsx의 D5 수식과 계산 캐시를 대조합니다. 캐시가 비어 있으면 B5−C5로 검산하세요. bulletin.html에서 메뉴와 광고가 제외됐는지 확인하고 문단과 표를 분리한 이유를 기록합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s23"><div class="note">03_advanced　/　04_ocr_processing</div><h1>4교시 · OCR 전처리와 결과 비교</h1>
+<ul>
+<li>강의자료 33~41p, 실습 안내 41p</li>
+<li>심화 · TODO 4개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>텍스트 PDF의 제목 부분을 이미지로 만든 뒤 회색 영상과 Otsu 이진 영상을 비교합니다. OCR 결과는 검색용 본문에 합치지 않습니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 Biber 첫 쪽 제목 영역을 사용합니다. <code>python 04_ocr_processing/check_tesseract.py</code>로 선택 엔진 상태를 확인할 수 있습니다. 인식 설정은 auto입니다. 엔진이 없어도 인식 함수 과제까지 작성합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/04_ocr_processing/preprocess_ocr.py">preprocess_ocr.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+<tr>
+<td>20261222-A-04-03</td>
+<td>영문 제목 인식하고 공백 정리하기</td>
+<td>ocr.json에서 gray와 otsu의 text를 reference와 비교하세요. 미설치는 not_run입니다. 실제 엔진이 없어도 코드 작성과 모의 테스트는 진행하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-04-04</td>
+<td>문자 오류율과 단어 오류율 구하기</td>
+<td>같은 비어 있지 않은 문장은 두 값 모두 0입니다. 참조문이 비면 두 값 모두 None이어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 자르기 영역, 밝기 변환과 임계값, 인식 상태를 기록합니다. 미실행은 사유만 쓰고 오류율을 0으로 기록하지 않습니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 04_ocr_processing/preprocess_ocr.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>04_ocr_processing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/ocr_images.png</code>와 <code>figures/ocr_hist.png</code>에서 글자가 뭉개지는지 확인합니다. <code>ocr.json</code>의 threshold는 영상에 따라 달라집니다. 인식 시 reference와 두 방식의 text, cer, wer를 대조하세요.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p><code>not_run</code>이면 reason에서 설정과 엔진·eng 언어팩을 확인하세요. <code>failed</code> 또는 <code>empty_result</code>이면 실행이 중단됩니다. 실패 폴더의 ocr.json에서 사유와 입력을 확인하고 4교시를 다시 실행합니다.</p>
+<h2>추가 비교 실습</h2>
+<p>난이도 폴더에서 아래 명령을 실행합니다.</p>
+<pre><code class="language-bash">python compare.py 4
+</code></pre>
+<p>ocr/reference.txt와 네 조건의 인식값을 비교합니다. 문자가 안 나와도 엔진 미설치와 인식 결과가 빈 경우를 구분하세요. CER는 편집거리÷기준 문자 수이며 낮을수록 기준과 비슷합니다. 실행하지 않은 경우 null입니다. 실제 결과로 전처리 방법을 선택합니다.</p>
+<p>결과 파일은 이 교시의 outputs/comparison/result.json입니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s24"><div class="note">03_advanced　/　05_image_preprocessing</div><h1>5교시 · 이미지 변환과 저장</h1>
+<ul>
+<li>강의자료 42~50p, 실습 안내 50p</li>
+<li>심화 · TODO 6개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>RGB로 변환한 후 직접 조정, 중앙 자르기, 여백 채우기를 비교합니다. 설정한 방식의 출력만 데이터 후보로 저장합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1교시 결과와 chelsea.png를 사용합니다. 기본 모드는 pad이고 한 변은 224픽셀입니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/05_image_preprocessing/preprocess_image.py">preprocess_image.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-A-05-03</td>
+<td>가운데 정사각형을 잘라 반환하기</td>
+<td>resize_comparison.png에서 crop의 비율과 사라진 좌우 가장자리를 원본과 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-04</td>
+<td>여백을 더할 이미지 크기 계산하기</td>
+<td>원본 너비 451, 높이 300을 한 변 224에 맞추면 내부는 너비 224, 높이 149입니다. 세로 여백은 총 75픽셀입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-05-05</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-06</td>
+<td>저장 후 픽셀 손실 검사하기</td>
+<td>정상 파일이면 image_manifest.json까지 생성됩니다. 별도 테스트에서 한 픽셀만 다르게 복원해도 차단되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_design.docx</code>에 입력·출력 모양, 선택 방식과 근거, 그래프 관찰 내용을 남깁니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 05_image_preprocessing/preprocess_image.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>05_image_preprocessing/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>figures/resize_comparison.png</code>에서 비율과 손실 영역을, <code>figures/image_hist.png</code>에서 색상 분포를 확인합니다. <code>image_manifest.json</code>의 shape는 [224, 224, 3], dtype은 uint8입니다. <code>images/chelsea.png</code>를 직접 엽니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>지원하지 않는 방식 오류가 나면 resize와 crop이 배열을 즉시 반환하는지 확인하세요. 색이 바뀌면 입력·저장 시 채널 순서를, 크기가 바뀌면 너비와 높이의 순서를 확인하세요.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s25"><div class="note">03_advanced　/　06_dataset_labeling</div><h1>6교시 · 라벨 검수와 데이터셋 구성</h1>
+<ul>
+<li>강의자료 51~58p, 실습 안내 58p</li>
+<li>심화 · TODO 4개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p><code>reports/label_review.xlsx</code>에서 A8 파일명을 유지하고 B8에 <code>2 / Cat</code>, C8에 이미지에서 관찰한 근거, D8에 <code>review_required</code>를 입력합니다. 저장하고 Excel을 닫은 뒤 실행하세요.</p>
+<h2>1. 시작 전 확인</h2>
+<p>5교시 결과가 있어야 합니다. 5교시의 <code>images/chelsea.png</code>를 실제로 열어 확인하고 먼저 검수표를 작성합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/06_dataset_labeling/build_dataset.py">build_dataset.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-06-01</td>
+<td>같은 파일에 대한 중복 검수 차단하기</td>
+<td>검수표 복사본에서 같은 파일명 행을 두 번 넣으면 거부되어야 합니다. 원본에는 한 행만 유지하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-02</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-03</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-04</td>
+<td>출력 파일과 원천 중복 구분하기</td>
+<td>첫 등장에서는 duplicate가 거짓입니다. 가상 중복 자료를 넣으면 두 번째 항목에서 참이어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. 검수 전 <code>labeling_guideline.docx</code>에 분류 기준과 모호한 이미지 처리 방식을 정의합니다. B8~D8 외에도 검수표 B3·B4에 프로젝트와 작성자를 기록합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/build_dataset.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>06_dataset_labeling/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>labels.csv</code>의 번호·이름·근거·상태를 입력과 대조합니다. <code>label_manifest.json</code>과 <code>figures/labels.png</code>도 확인합니다. 공통 실습은 후보 1건, 학습 승인 false입니다. excluded는 후보 수에서 빠집니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>B8<del>D8의 공백이나 [작성]은 중단 사유입니다. 7행 제목과 A8을 보존하세요. 짝이 맞지 않으면 분류표 0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger를 대조합니다. 검수표를 다시 저장했다면 6</del>8교시를 재실행합니다.</p>
+<p>선택 시연은 <code>python 06_dataset_labeling/inspect_media.py --kind all</code>입니다. 합성 신호·팬텀·DICOM·MP4의 형식만 확인합니다. DICOM과 동영상은 선택 패키지 및 디코더 상태에 따라 결과가 다릅니다.</p>
+<h2>동물 사진 검수</h2>
+<p>심화는 클래스마다 120장씩 총 1,200장의 원천 해시와 크기, 색상, 분포를 확인합니다.</p>
+<pre><code class="language-bash">python 06_dataset_labeling/vision_review.py
+</code></pre>
+<p>동물 분류 번호는 12/29와 같습니다.</p>
+<p>0=Bear, 1=Bird, 2=Cat, 3=Dog, 4=Elephant, 5=Frog, 6=Horse, 7=Lion, 8=Monkey, 9=Tiger</p>
+<ol>
+<li>이 교시의 outputs/vision_review에서 summary.json을 열어 원본의 색상 모드별 수와 클래스별 수를 확인하세요. L은 회색조입니다. 원천을 보존하고 읽을 때만 RGB로 변환합니다.</li>
+<li>review.html을 열어 각 분류에서 한 장 이상 골라 사진과 표시된 라벨을 대조합니다. 가려짐과 복수 대상은 보류하고 판단 근거를 남깁니다.</li>
+<li>검수 기록 저장을 누르고 내려받은 review_notes.json을 보관하세요. 미검수 항목과 보류 항목을 나누어 보고서에 기록합니다. 새로 고치면 화면 입력이 초기화됩니다.</li>
+<li>12/23에는 이 폴더를 합치지 않습니다. 검수 보류와 승인 여부를 유지합니다. 12/29 대조 방법은 역할 폴더 README에 있습니다.</li>
+</ol>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s26"><div class="note">03_advanced　/　07_metadata_chunking</div><h1>7교시 · 원문 분할과 추적 검증</h1>
+<ul>
+<li>강의자료 59~68p, 실습 안내 68p</li>
+<li>심화 · TODO 7개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>PDF와 HTML 원문을 문자 단위로 분할하고 각 구간을 원문에 다시 대입해 검증합니다. 표·이미지·라벨은 별도 결과로 유지합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>2~6교시의 최신 결과가 모두 필요합니다. 검수표 수정 후에는 반드시 6교시부터 다시 실행합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/07_metadata_chunking/create_chunks.py">create_chunks.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-04</td>
+<td>중복 ID와 내용 오류 모으기</td>
+<td>크기가 정확히 size인 조각은 허용합니다. 같은 조각을 두 번 넣은 테스트와 공백 테스트에서 오류 목록을 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-07-05</td>
+<td>조각을 원문으로 역추적하기</td>
+<td>해시나 본문 한 글자를 바꾸거나 끝을 원문보다 크게 한 테스트에서 검사가 실패해야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-06</td>
+<td>현재 설정으로 조각 ID 재검증하기</td>
+<td>본문은 두고 parser만 바꾸는 테스트에서도 오류가 기록되는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-07-07</td>
+<td>한 번도 포함되지 않은 원문 문자 찾기</td>
+<td>첫 조각을 삭제한 테스트는 실패하고 공백만 남는 구간의 생략은 허용되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>chunk_metadata_spec.xlsx</code> B8~D14에 필드·규칙·실행 근거를 적습니다. <code>preprocessing_design.docx</code>를 갱신하고 <code>quality_assessment_report.docx</code>에 검사 결과와 이번 실행 그래프를 삽입합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 아직 시작하지 않은 교시의 코드는 그대로 두세요.</p>
+<pre><code class="language-bash">python 07_metadata_chunking/create_chunks.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>07_metadata_chunking/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p>기본값에서 <code>documents.jsonl</code> 59건, <code>chunks.jsonl</code> 427건입니다. <code>quality_report.json</code>에서 empty_chunks와 trace_errors가 0인지 살펴보고 <code>validation_results.csv</code>와 <code>figures/chunk_lengths.png</code>를 대조합니다. <code>chunk_comparison.csv</code>에서 중첩 50을 고정하고 크기 200·350·500의 조각 수를 비교하세요.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>여백을 삭제한 문자열을 저장하면 위치가 맞지 않습니다. 크기 350, 중첩 50일 때 충분히 긴 원문의 시작은 0, 300, 600입니다. 중첩은 0 이상이고 크기보다 작아야 합니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="s27"><div class="note">03_advanced　/　08_preprocessing_pipeline</div><h1>8교시 · 전처리 통합과 결과 인계</h1>
+<ul>
+<li>강의자료 69~77p, 실습 안내 77p</li>
+<li>심화 · TODO 4개 · <a href="#level2">난이도별 실행 순서</a> · <a href="#tasks2">과제 목록</a></li>
+</ul>
+<p>기존 연습 결과를 재사용하지 않고 1~7교시 함수를 새 폴더에서 차례로 호출합니다. 품질 조건을 만족한 실행만 내보내고 산출물 검증까지 진행합니다.</p>
+<h2>1. 시작 전 확인</h2>
+<p>1~7교시의 코드, 이번 교시의 pipeline.py, 검수표가 필요합니다. 8교시 명령은 main.py에서 시작합니다.</p>
+<h2>2. 구현 위치와 완료 기준</h2>
+<p><a href="03_advanced/08_preprocessing_pipeline/pipeline.py">pipeline.py</a>에서 다음 번호를 찾으세요. 각 TODO 지시를 읽고 예외를 발생시키는 줄만 구현으로 바꾸세요. 주석과 그 밖의 제공 코드는 유지하세요.</p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>확인 방법</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-08-01</td>
+<td>최종 파일과 이미지 폴더 내보내기</td>
+<td>최종 폴더에 images/chelsea.png와 documents.jsonl이 모두 있고 stages에도 대응 파일이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-08-02</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-08-03</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-08-04</td>
+<td>최종 산출물만 해시 목록에 기록하기</td>
+<td>main.py 실행 후 verify_outputs.py까지 실행해 verified_review_required가 표시되는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3. 문서 작성</h2>
+<p>문서는 선택한 난이도의 <code>reports</code> 폴더에 있습니다. <code>preprocessing_report.docx</code>에 실행 폴더, 건수와 이번 실행의 <code>figures/pipeline_counts.png</code>를 삽입합니다. <code>dataset_specification.docx</code>에는 경로·필드·제한·재현 절차를 남기고 12월 23일 ETL에서 검토할 사항을 구분합니다.</p>
+<h2>4. 실행과 출력 해석</h2>
+<p>터미널에서 <code>03_advanced</code> 폴더를 열고 실행하세요. 구현 파일은 pipeline.py이며 실행 진입점은 main.py입니다.</p>
+<pre><code class="language-bash">python 08_preprocessing_pipeline/main.py
+python 08_preprocessing_pipeline/verify_outputs.py
+</code></pre>
+<p>화면의 OUTPUT 경로 또는 <code>08_preprocessing_pipeline/outputs/latest.json</code>의 run이 가리키는 성공 폴더를 엽니다.</p>
+<p><code>preprocessing_manifest.json</code>에서 단계 7개와 출력 해시를 확인합니다. <code>quality_report.json</code>, <code>documents.jsonl</code>, <code>chunks.jsonl</code>, <code>extracted_tables.csv</code>, <code>excel_records.jsonl</code>, <code>images/</code>, <code>labels.csv</code>를 확인하세요. 검증 성공 표시는 verified_review_required입니다.</p>
+<h2>5. 자주 틀리는 지점</h2>
+<p>해시가 다르면 기록 파일을 고치지 말고 코드·원천·검수표·최신 실행 이름을 대조하세요. 실패한 실행은 인계하지 않습니다. 코드 수정 후 main.py부터 다시 실행합니다.</p>
+<p>공통 데이터로 <code>python tests/test_pipeline.py</code>를 실행하고 44개 검사 결과를 확인합니다. 문서 작성이 끝나면 <code>python check_submission.py</code>로 제출 형식을 점검합니다. 테스트가 임시 폴더에 만든 결과는 인계하지 않습니다.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="tasks2"><h1>심화 · TODO 40개</h1>
+<p>해당 번호의 입력, 할 일, 확인 방법을 읽은 뒤 예외 줄을 구현으로 바꾸세요.</p>
+<h2>1교시 · <a href="#s20">원천 구조 분석과 품질 계획</a></h2>
+<p><a href="03_advanced/01_file_inspection/inspect_files.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-01-01</td>
+<td>원천 파일 크기 재기</td>
+<td>source_inventory.csv의 bytes 열에서 nginx_index.html이 615인지 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-01-02</td>
+<td>원천 내용의 지문 기록하기</td>
+<td>file_profile.json의 sha256이 64자리 16진수이고 공통 데이터 목록의 값과 같은지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-01-03</td>
+<td>시트별 행과 열의 범위 기록하기</td>
+<td>file_profile.json에서 Iris가 151행, 5열인지 보세요. 헤더 한 행이 포함됩니다.</td>
+</tr>
+<tr>
+<td>20261222-A-01-04</td>
+<td>등록 해시와 다른 파일 거부하기</td>
+<td>정상 파일은 조사 결과가 남아야 합니다. 별도 테스트에서 등록값만 바꾸면 예외가 나야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>2교시 · <a href="#s21">PDF 페이지와 표 추출</a></h2>
+<p><a href="03_advanced/02_pdf_parsing/parse_pdf.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-02-01</td>
+<td>페이지별 본문 추출하기</td>
+<td>pdf_pages.jsonl 첫 줄의 text를 원문과 대조하고 reading_order.json에서 정렬 전후의 차이를 살펴보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-02</td>
+<td>독자 기준 쪽 번호 만들기</td>
+<td>공통 PDF의 첫 레코드와 마지막 레코드에 기록된 쪽 번호가 1과 58인지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-03</td>
+<td>텍스트 블록과 좌표 묶기</td>
+<td>text_blocks.json의 bbox 순서가 왼쪽·위·오른쪽·아래인지 보고 그림의 사각형과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-02-04</td>
+<td>Biber 표의 행과 열 복원하기</td>
+<td>extracted_tables.csv에서 두 열의 헤더와 데이터 41행을 확인하세요. x가 320인 단어는 오른쪽입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-02-05</td>
+<td>페이지 기록을 JSONL로 저장하기</td>
+<td>공통 PDF의 파일이 58줄이며 각 줄을 따로 JSON으로 읽을 수 있는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<h2>3교시 · <a href="#s22">Excel·HTML 파싱</a></h2>
+<p><a href="03_advanced/03_excel_html_parsing/parse_documents.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-03-01</td>
+<td>일반 표와 병합 양식 구분하기</td>
+<td>sheet_profile.json과 report_layout_profile.json에서 merged의 차이를 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-02</td>
+<td>설정한 워크시트 확인하기</td>
+<td>Iris 시트는 읽히고, 테스트에서 존재하지 않는 시트를 지정하면 중단되어야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-03-03</td>
+<td>설정한 헤더 행 읽기</td>
+<td>공통 자료는 제목이 5개이고 excel_records.jsonl의 첫 데이터는 excel_row가 2입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-03-04</td>
+<td>제목과 행 값을 정확히 연결하기</td>
+<td>excel_records.jsonl에서 첫 행 values에 다섯 필드가 있고 species가 원본과 일치하는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-05</td>
+<td>HTML 본문 경계 보존하기</td>
+<td>html_documents.jsonl의 text에 Welcome to nginx!가 남고 CSS 속성은 섞이지 않았는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-03-06</td>
+<td>제목이 없는 HTML 처리하기</td>
+<td>제목이 없는 테스트 문서에서 title은 빈 문자열이고 본문은 유지되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>4교시 · <a href="#s23">OCR 전처리와 결과 비교</a></h2>
+<p><a href="03_advanced/04_ocr_processing/preprocess_ocr.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-04-01</td>
+<td>RGB 제목 영상을 밝기 영상으로 바꾸기</td>
+<td>gray의 높이와 너비가 원본과 같고 배열이 2차원인지 보세요. figures/ocr_images.png 가운데 그림과 대조하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-04-02</td>
+<td>Otsu 방식으로 글자와 배경 나누기</td>
+<td>ocr.json의 threshold와 ocr_hist.png의 기준선을 대조하세요. 공통 영상의 binary에는 0과 255만 남습니다.</td>
+</tr>
+<tr>
+<td>20261222-A-04-03</td>
+<td>영문 제목 인식하고 공백 정리하기</td>
+<td>ocr.json에서 gray와 otsu의 text를 reference와 비교하세요. 미설치는 not_run입니다. 실제 엔진이 없어도 코드 작성과 모의 테스트는 진행하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-04-04</td>
+<td>문자 오류율과 단어 오류율 구하기</td>
+<td>같은 비어 있지 않은 문장은 두 값 모두 0입니다. 참조문이 비면 두 값 모두 None이어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>5교시 · <a href="#s24">이미지 변환과 저장</a></h2>
+<p><a href="03_advanced/05_image_preprocessing/preprocess_image.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-05-01</td>
+<td>디코딩 결과의 색상 순서 맞추기</td>
+<td>공통 원본의 배열 모양은 300×451×3입니다. resize_comparison.png에서 원본과 털 색상도 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-02</td>
+<td>지정 크기로 직접 변환해 반환하기</td>
+<td>공통 자료의 출력은 224×224×3입니다. 기본 모드가 pad여도 비교 그림을 만들 때 이 분기가 실행됩니다.</td>
+</tr>
+<tr>
+<td>20261222-A-05-03</td>
+<td>가운데 정사각형을 잘라 반환하기</td>
+<td>resize_comparison.png에서 crop의 비율과 사라진 좌우 가장자리를 원본과 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-04</td>
+<td>여백을 더할 이미지 크기 계산하기</td>
+<td>원본 너비 451, 높이 300을 한 변 224에 맞추면 내부는 너비 224, 높이 149입니다. 세로 여백은 총 75픽셀입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-05-05</td>
+<td>인코딩된 PNG 기록하기</td>
+<td>images/chelsea.png가 열리는지 확인하고 image_manifest.json의 path와 비교하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-05-06</td>
+<td>저장 후 픽셀 손실 검사하기</td>
+<td>정상 파일이면 image_manifest.json까지 생성됩니다. 별도 테스트에서 한 픽셀만 다르게 복원해도 차단되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>6교시 · <a href="#s25">라벨 검수와 데이터셋 구성</a></h2>
+<p><a href="03_advanced/06_dataset_labeling/build_dataset.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-06-01</td>
+<td>같은 파일에 대한 중복 검수 차단하기</td>
+<td>검수표 복사본에서 같은 파일명 행을 두 번 넣으면 거부되어야 합니다. 원본에는 한 행만 유지하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-02</td>
+<td>검수표에서 번호와 이름 분리하기</td>
+<td>2 / Cat을 넣으면 두 항목은 문자열 2와 Cat입니다. labels.csv의 class_id와 label이 따로 기록되는지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-03</td>
+<td>분류 번호와 이름의 짝 확인하기</td>
+<td>2 / Cat은 통과하고 2 / Dog와 99 / Cat은 거부되어야 합니다. 라벨 이름만 검사하지 마세요.</td>
+</tr>
+<tr>
+<td>20261222-A-06-04</td>
+<td>출력 파일과 원천 중복 구분하기</td>
+<td>첫 등장에서는 duplicate가 거짓입니다. 가상 중복 자료를 넣으면 두 번째 항목에서 참이어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>7교시 · <a href="#s26">원문 분할과 추적 검증</a></h2>
+<p><a href="03_advanced/07_metadata_chunking/create_chunks.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-07-01</td>
+<td>조각의 끝과 원문 범위 정하기</td>
+<td>마지막 조각의 end는 원문 길이 이하여야 합니다. 공통 설정에서 각 조각은 350글자 이내입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-02</td>
+<td>공백만 있는 조각 제외하기</td>
+<td>공백과 줄바꿈만 있으면 거짓, 공백 사이에 한 글자라도 있으면 참입니다. chunks.jsonl의 본문에는 원래 여백이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-03</td>
+<td>다음 조각의 시작점 이동하기</td>
+<td>길이가 충분한 문서에서 기본 시작점은 0, 300, 600 순서입니다. overlap이 0이면 바로 이어집니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-04</td>
+<td>중복 ID와 내용 오류 모으기</td>
+<td>크기가 정확히 size인 조각은 허용합니다. 같은 조각을 두 번 넣은 테스트와 공백 테스트에서 오류 목록을 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-07-05</td>
+<td>조각을 원문으로 역추적하기</td>
+<td>해시나 본문 한 글자를 바꾸거나 끝을 원문보다 크게 한 테스트에서 검사가 실패해야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-07-06</td>
+<td>현재 설정으로 조각 ID 재검증하기</td>
+<td>본문은 두고 parser만 바꾸는 테스트에서도 오류가 기록되는지 확인하세요.</td>
+</tr>
+<tr>
+<td>20261222-A-07-07</td>
+<td>한 번도 포함되지 않은 원문 문자 찾기</td>
+<td>첫 조각을 삭제한 테스트는 실패하고 공백만 남는 구간의 생략은 허용되어야 합니다.</td>
+</tr>
+</tbody></table></div>
+<h2>8교시 · <a href="#s27">전처리 통합과 결과 인계</a></h2>
+<p><a href="03_advanced/08_preprocessing_pipeline/pipeline.py">실습 코드</a></p>
+<div class="tablebox"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>목표</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20261222-A-08-01</td>
+<td>최종 파일과 이미지 폴더 내보내기</td>
+<td>최종 폴더에 images/chelsea.png와 documents.jsonl이 모두 있고 stages에도 대응 파일이 남아야 합니다.</td>
+</tr>
+<tr>
+<td>20261222-A-08-02</td>
+<td>앞 교시 함수를 같은 조건으로 다시 실행하기</td>
+<td>새 통합 폴더의 stages에 7개 폴더가 있고 각 stage_manifest.json의 status가 completed인지 보세요.</td>
+</tr>
+<tr>
+<td>20261222-A-08-03</td>
+<td>품질 조건을 만족할 때만 내보내기</td>
+<td>허용되지 않은 상태와 오류가 있는 경우 모두 최종 복사가 시작되지 않아야 합니다. 정상 결과에서도 training_approved는 거짓입니다.</td>
+</tr>
+<tr>
+<td>20261222-A-08-04</td>
+<td>최종 산출물만 해시 목록에 기록하기</td>
+<td>main.py 실행 후 verify_outputs.py까지 실행해 verified_review_required가 표시되는지 확인하세요.</td>
+</tr>
+</tbody></table></div>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+<article id="own2"><h1>직접 수집한 데이터 사용</h1>
+<p>기본 실습 완료 후 추가 실습으로 권장합니다. 원천 사용권·개인정보 여부를 검토하세요. 실제 원천 파일을 <code>data/raw/own/</code>에 복사합니다(파일명/해시 중복 금지). <code>project.json</code>의 <code>extra_sources</code>에 아래 형태로 추가합니다.</p>
+<pre><code class="language-json">{&quot;path&quot;:&quot;실제파일.pdf&quot;,&quot;source_url&quot;:&quot;실제 원천 URL&quot;,&quot;license&quot;:&quot;실제 이용조건&quot;,&quot;usage_review&quot;:&quot;education_allowed&quot;}
+</code></pre>
+<p><code>include_defaults=false</code>면 공통 PDF/HTML/Excel/이미지 대신 등록한 원천만 처리합니다. 공통 데이터 카탈로그는 계속 사용합니다. 미검토 자료는 <code>review_required</code>로 표시하고 공개/학습/운영 승인으로 간주하지 마세요. 권리 없는 데이터 사용 금지.</p>
+<ul>
+<li><code>.pdf</code>: 페이지별 텍스트. 암호/손상 PDF 중단. 빈 텍스트는 OCR 검토로 실패 기록; 본 Pipeline은 OCR 본문을 자동 합치지 않음. Biber 표 좌표 규칙은 정확히 동일한 Biber SHA-256에만 적용.</li>
+<li><code>.html</code>/<code>.htm</code>: 저장된 HTML만 처리. script/style/nav/footer 제외, main/article/body 선택. 결과 사람이 대조.</li>
+<li><code>.xlsx</code>: 추가로 <code>sheet</code>, <code>header_row</code>(1부터), <code>headers</code>(순서까지 실제 헤더와 동일한 배열)를 입력합니다. 한 파일에서 지정한 일반 표만 처리. 병합 보고서는 구조 조사 및 검토, 수식 캐시는 계산값 검증 필요.</li>
+<li><code>.png</code>/<code>.jpg</code>/<code>.jpeg</code>: 3채널 uint8 PNG로 변환. 라벨을 filename으로 추측하지 않습니다. <code>reports/label_review.xlsx</code> 7행 헤더 아래에 해당 원천 파일명을 행으로 추가(설명 문구 위에 행 삽입), B열은 12/29 분류 번호와 이름(예시 2 / Cat) 중 실제 해당 Class, C열 근거, D열 review_required/reviewed/excluded. 해당하지 않으면 B열을 비우고 review_required. 전체 분류표는 common/runtime.py의 CLASS_NAMES에서 확인합니다. 12/29에 전달할 때는 순서를 유지하세요.</li>
+<li><code>project.json</code> 저장 후 1교시부터 재실행. 기존 실행 폴더는 보존하고 latest가 다른 버전이면 다음 교시에서 중단합니다. 실제 결과 기준으로 Word/Excel을 새로 작성합니다.</li>
+<li>원천 경로 또는 파일 내용·설정이 변경되면 새로운 검증이 필요. OCR/영상 등 선택 시연을 통합 결과에 섞지 않습니다.</li>
+</ul>
+<h2>공통 실습과 구분</h2>
+<p>기본 설정의 44개 테스트와 9종 문서 제출 검사를 마친 뒤 별도 복사본에서 진행합니다. 공통 이미지가 포함되면 검수표 8행을 유지합니다. 추가 이미지는 9행부터 입력합니다. 제외한 라벨은 후보 수에서 빠집니다. 공통 자료와 다른 입력의 건수는 직접 해석하세요.</p>
+<div class="jump"><a href="#s20">1교시</a><a href="#s21">2교시</a><a href="#s22">3교시</a><a href="#s23">4교시</a><a href="#s24">5교시</a><a href="#s25">6교시</a><a href="#s26">7교시</a><a href="#s27">8교시</a><a href="#tasks2">과제 목록</a><a href="#own2">자율 데이터</a></div></article>
+</main></body></html>

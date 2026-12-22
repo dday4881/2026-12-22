@@ -1,0 +1,18 @@
+[
+  {
+    "file": "260415_[제1권] AI 데이터 품질관리 가이드 v4.0_배포용 (1).pdf",
+    "type": "hybrid",
+    "status": "quarantined"
+  },
+  {
+    "file": "scan.pdf",
+    "type": "error",
+    "status": "tesseract is not installed or it's not in your PATH. See README file for more information."
+  },
+  {
+    "file": "two_columns.pdf",
+    "type": "vector",
+    "status": "processed",
+    "output": "C:\\WorkSpace\\20261222\\data\\output\\two_columns.json"
+  }
+]

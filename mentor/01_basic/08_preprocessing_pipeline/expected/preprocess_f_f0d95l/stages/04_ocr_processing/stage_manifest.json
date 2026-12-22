@@ -1,0 +1,22 @@
+{
+  "stage": 4,
+  "status": "completed",
+  "fingerprint": "c2aaecfbc661363ce084a78d5d61e1d58a008e033d55c607cc7c74eee2c701a5",
+  "started_at": "2026-12-16T07:25:08.525962+00:00",
+  "dependencies": {
+    "1": "8bb3e309192fe07da44fc4ca5b4cca28ddb393c40928b8ee7d1207fec1b31855"
+  },
+  "errors": [],
+  "result": {
+    "status": "not_run",
+    "threshold": 145.0,
+    "note": "OCR 시연만 수행; 문서 Chunk에 합치지 않음",
+    "reason": "OCR off (Basic 전처리만 필수)"
+  },
+  "outputs": {
+    "figures/ocr_hist.png": "27b2fbb93a7c8d25a52022722befaadfe0ceb90809470fc3338ff8f8916ee92a",
+    "figures/ocr_images.png": "b4f6782500d678cd76c68eab7777e32d8e7f362f6505443b843795f01e315b0c",
+    "ocr.json": "db50d2795112993d09434f0913c818d13a2bc86014e39f29229150eaaf757c90"
+  },
+  "finished_at": "2026-12-16T07:25:08.876579+00:00"
+}

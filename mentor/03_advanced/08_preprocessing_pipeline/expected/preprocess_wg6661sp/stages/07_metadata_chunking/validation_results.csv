@@ -1,0 +1,8 @@
+﻿rule_id,check,status
+DOC-001,page/document coverage,pass
+DOC-002,reading order / semantics,review_required
+META-001,source metadata,pass
+CHK-001/002,"non-empty, offsets, coverage",pass
+IMG-001/LAB-001,image/label contract,pass
+REC-001,source integrity,pass
+APPROVAL,data suitability & license,review_required

@@ -1,0 +1,25 @@
+{
+  "count": 1,
+  "distribution": {
+    "Cat": 1
+  },
+  "class_to_idx": {
+    "Bear": 0,
+    "Bird": 1,
+    "Cat": 2,
+    "Dog": 3,
+    "Elephant": 4,
+    "Frog": 5,
+    "Horse": 6,
+    "Lion": 7,
+    "Monkey": 8,
+    "Tiger": 9
+  },
+  "split": "demo",
+  "source_modes": {
+    "RGB": 1
+  },
+  "matched_day07": false,
+  "exact_duplicates": 0,
+  "training_approved": false
+}

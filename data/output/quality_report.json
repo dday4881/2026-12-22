@@ -1,0 +1,40 @@
+{
+  "status": "review_required",
+  "approved": false,
+  "chunk_size": 350,
+  "overlap": 50,
+  "processed_documents": 2,
+  "total_chunks": 1,
+  "unique_chunk_ids": 1,
+  "empty_pages": 1,
+  "empty_chunks": 0,
+  "offset_errors": 0,
+  "checks": [
+    {
+      "rule_id": "DOC-001",
+      "status": "review_required"
+    },
+    {
+      "rule_id": "DOC-002",
+      "status": "review_required",
+      "note": "표 구조 및 읽기 순서 수동 검토 필요"
+    },
+    {
+      "rule_id": "CHK-001",
+      "status": "pass"
+    },
+    {
+      "rule_id": "CHK-002",
+      "status": "pass"
+    },
+    {
+      "rule_id": "IMG-001",
+      "status": "review_required",
+      "note": "학습용 라벨 승인 보류"
+    },
+    {
+      "rule_id": "REC-001",
+      "status": "pass"
+    }
+  ]
+}

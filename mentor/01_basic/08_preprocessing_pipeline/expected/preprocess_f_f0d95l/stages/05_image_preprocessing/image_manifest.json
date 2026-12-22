@@ -1,0 +1,31 @@
+[
+  {
+    "source_file": "chelsea.png",
+    "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "path": "images/chelsea.png",
+    "output_sha256": "dcc92b5392e3e1e1ebe8f77c4842f83a8127e66bc0258ec802ae29c00c4701ef",
+    "original_shape": [
+      300,
+      451,
+      3
+    ],
+    "shape": [
+      224,
+      224,
+      3
+    ],
+    "dtype": "uint8",
+    "color_space": "RGB after decode",
+    "mode": "pad",
+    "size": 224,
+    "tensor_preview_shape": [
+      3,
+      224,
+      224
+    ],
+    "tensor_preview_range": [
+      0.0,
+      0.8235294222831726
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "level": "advanced",
+  "include_defaults": true,
+  "extra_sources": [],
+  "chunk_size": 350,
+  "overlap": 50,
+  "image_size": 224,
+  "image_mode": "pad",
+  "ocr_mode": "auto"
+}

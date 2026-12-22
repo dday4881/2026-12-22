@@ -1,0 +1,11 @@
+{
+  "file_name": "two_columns.pdf",
+  "pdf_type": "vector",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page": 1,
+      "content": "FIELD NOTES     /     DAY 03                                           22 DEC 2026\nImage quality review\n01   Read the original\n02   Compare the label\nUse the training split only.\nKeep the 10 class IDs fixed.\nPreserve the original hash.\nFlag uncertain images.\nCheck mode and dimensions.\nWrite the reason for review.\nTraining split    /    example counts\nClass ID\nLabel\nSample\nAll training\n0\nBear\n10\n120\n1\nBird\n10\n120\n2\nCat\n10\n120\n3\nDog\n10\n120\n4\nElephant\n10\n120\n5\nFrog\n10\n120\n6\nHorse\n10\n120\n7\nLion\n10\n120\n8\nMonkey\n10\n120\n9\nTiger\n10\n120\nTeaching example    /    01"
+    }
+  ]
+}

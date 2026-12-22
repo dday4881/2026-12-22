@@ -1,0 +1,46 @@
+{
+  "run_id": "preprocess_8dc5b745",
+  "timestamp": "2026-12-22T17:47:56",
+  "stage": "completed",
+  "status": "review_required",
+  "approved": false,
+  "delivery": "review_only",
+  "previous_stage_comparison": "first_run_baseline",
+  "sources": {
+    "biber.pdf": {
+      "path": "C:\\WorkSpace\\20261222\\semester_02_datasets\\06_documents\\pdf\\biber.pdf",
+      "sha256": "c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34"
+    },
+    "nginx_index.html": {
+      "path": "C:\\WorkSpace\\20261222\\semester_02_datasets\\02_semi_structured\\html\\nginx_index.html",
+      "sha256": "9860d18db077f10baf325e86caaa32bfb03ab018ce925c858078a7e4cc3ec1f9"
+    },
+    "iris_measurements.xlsx": {
+      "path": "C:\\WorkSpace\\20261222\\semester_02_datasets\\01_structured\\excel\\iris_measurements.xlsx",
+      "sha256": "ac1ac32fe3069369f15fd19dde68d03e1465e5932666de29395b263c12154568"
+    },
+    "chelsea.png": {
+      "path": "C:\\WorkSpace\\20261222\\semester_02_datasets\\03_images\\cat\\chelsea.png",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+    }
+  },
+  "counts": {
+    "pdf_pages": 58,
+    "html_docs": 1,
+    "total_documents": 59,
+    "total_chunks": 384,
+    "extracted_table_rows": 28,
+    "excel_records": 150,
+    "image_files": 1
+  },
+  "files": {
+    "chunks.jsonl": "01feda9a2925b296261373430e2bb0e9a992f58572fcf9db7b9964ee588c7b6b",
+    "documents.jsonl": "1faa63b2e1b31c6522d4f3f5fc78d4d5168492e9a96655b5d7dafa2535c2c545",
+    "excel_records.jsonl": "f1e090f265d64f859eff9d72c6e8f6a2019fb23e27fea782bb2b4f0485623ce4",
+    "extracted_tables.csv": "5867b3861c3d9f9cb6a07b8880f1d8ebc1016f3cead50a374536391e7ccb644a",
+    "figures/pipeline_outputs.png": "af881d12818a9b51b64cfdca25d0ba81b0778951e364abe960206c5df3d04c4e",
+    "images/chelsea.png": "628985cf4aa2865be46a21f45aa6033fcbce752e2d410e6a067a61dc739f3267",
+    "labels.csv": "569eb778cb8c2ee76c09d50261923edfe52957d39461daed88933b7e10f4f8b5",
+    "quality_report.json": "4043d29bd78a879bca299cad889e8d9c93954b742a02dc8ded55c264b5bf3d17"
+  }
+}

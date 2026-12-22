@@ -1,0 +1,13 @@
+{
+  "record_kind": "published_observation_reexpression",
+  "source_url": "https://usgs.github.io/shakecast/v3_operator_appendb.html",
+  "observation": {
+    "id": "ak10807381",
+    "mag": 1.1,
+    "place": "41km SSW of North Pole, Alaska",
+    "time": 1379439188000,
+    "longitude": -147.7486,
+    "latitude": 64.4188,
+    "depth_km": 9.7
+  }
+}

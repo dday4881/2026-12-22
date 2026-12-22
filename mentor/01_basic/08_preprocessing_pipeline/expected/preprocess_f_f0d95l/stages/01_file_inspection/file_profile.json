@@ -1,0 +1,135 @@
+[
+  {
+    "id": "pdf",
+    "file": "biber.pdf",
+    "kind": "pdf",
+    "bytes": 273882,
+    "sha256": "c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34",
+    "required": true,
+    "source_url": "https://ctan.org/pkg/biber",
+    "usage_review": "original_distribution",
+    "status": "review_required",
+    "detail": {
+      "pages": 58
+    }
+  },
+  {
+    "id": "html",
+    "file": "nginx_index.html",
+    "kind": "html",
+    "bytes": 615,
+    "sha256": "fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de",
+    "required": true,
+    "source_url": "https://nginx.org/en/download.html",
+    "usage_review": "original_distribution",
+    "status": "review_required",
+    "detail": {
+      "title": "Welcome to nginx!",
+      "tags": 13
+    }
+  },
+  {
+    "id": "excel",
+    "file": "iris_measurements.xlsx",
+    "kind": "excel",
+    "bytes": 6982,
+    "sha256": "ac1ac32fe3069369f15fd19dde68d03e1465e5932666de29395b263c12154568",
+    "required": true,
+    "source_url": "https://archive.ics.uci.edu/dataset/53/iris",
+    "usage_review": "derived",
+    "status": "review_required",
+    "detail": {
+      "sheets": [
+        {
+          "name": "Iris",
+          "rows": 151,
+          "columns": 5
+        }
+      ]
+    }
+  },
+  {
+    "id": "image",
+    "file": "chelsea.png",
+    "kind": "image",
+    "bytes": 240512,
+    "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "required": true,
+    "source_url": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea",
+    "usage_review": "original_distribution",
+    "status": "review_required",
+    "detail": {
+      "shape": [
+        300,
+        451,
+        3
+      ],
+      "dtype": "uint8"
+    }
+  },
+  {
+    "id": "signal",
+    "file": "wave4.dat",
+    "kind": "signal",
+    "bytes": 25600,
+    "sha256": "ec3f4766f9bf98511cf419234de4e5bccadee054a9ebb38df6cbfa56e0d1709d",
+    "required": false,
+    "source_url": "licenses/TEACHING.md",
+    "usage_review": "teaching_generated",
+    "status": "review_required",
+    "detail": {
+      "shape": [
+        800,
+        4
+      ],
+      "unit": "arbitrary",
+      "sampling_rate": 80
+    }
+  },
+  {
+    "id": "phantom",
+    "file": "phantom.raw.gz",
+    "kind": "phantom",
+    "bytes": 2969,
+    "sha256": "2a6a08dcff6e073fe184dedb20b79f9dc03e3f2775760dccf5d56a9eaa6d7df4",
+    "required": false,
+    "source_url": "licenses/TEACHING.md",
+    "usage_review": "teaching_generated",
+    "status": "review_required",
+    "detail": {
+      "pixel_bytes": 131072,
+      "kind": "synthetic_phantom"
+    }
+  },
+  {
+    "id": "dicom",
+    "file": "phantom_sc.dcm",
+    "kind": "dicom",
+    "bytes": 131944,
+    "sha256": "3dd53657e2246a8db037f93777ce644fe42e7545d112207455934063527830be",
+    "required": false,
+    "source_url": "licenses/TEACHING.md",
+    "usage_review": "teaching_generated",
+    "status": "review_required",
+    "detail": {
+      "part10": true,
+      "kind": "educational_SC",
+      "pixel_parse": "optional_pydicom"
+    }
+  },
+  {
+    "id": "video",
+    "file": "motion.mp4",
+    "kind": "video",
+    "bytes": 507210,
+    "sha256": "241ebc25f97438fb32b1960aef57f85b463eaa1850c3f3eb13d1cde90b5f01e5",
+    "required": false,
+    "source_url": "licenses/TEACHING.md",
+    "usage_review": "teaching_generated",
+    "status": "review_required",
+    "detail": {
+      "decode": "optional",
+      "origin": "teaching_generated"
+    }
+  }
+]

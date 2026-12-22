@@ -1,0 +1,42 @@
+[
+  {
+    "file": "book_image.jpg",
+    "status": "extracted",
+    "used_language": "ko",
+    "available_languages": [
+      "ko"
+    ],
+    "line_count": 20,
+    "output": "C:\\WorkSpace\\20261222\\data\\output\\book_image_ocr.json"
+  },
+  {
+    "file": "chat_message.jpg",
+    "status": "extracted",
+    "used_language": "ko",
+    "available_languages": [
+      "ko"
+    ],
+    "line_count": 67,
+    "output": "C:\\WorkSpace\\20261222\\data\\output\\chat_message_ocr.json"
+  },
+  {
+    "file": "kfc_receipt.jpg",
+    "status": "extracted",
+    "used_language": "ko",
+    "available_languages": [
+      "ko"
+    ],
+    "line_count": 41,
+    "output": "C:\\WorkSpace\\20261222\\data\\output\\kfc_receipt_ocr.json"
+  },
+  {
+    "file": "note_writing.jpg",
+    "status": "extracted",
+    "used_language": "ko",
+    "available_languages": [
+      "ko"
+    ],
+    "line_count": 29,
+    "output": "C:\\WorkSpace\\20261222\\data\\output\\note_writing_ocr.json"
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "status": "review_required",
+  "approved": false,
+  "delivery": "review_only",
+  "chunk_size": 350,
+  "overlap": 50,
+  "pdf_pages": 58,
+  "html_docs": 1,
+  "total_documents": 59,
+  "total_chunks": 384,
+  "unique_chunk_ids": 384,
+  "empty_pages": 0,
+  "empty_chunks": 0,
+  "offset_errors": 0,
+  "extracted_table_rows": 28,
+  "excel_records": 150,
+  "image_files": 1,
+  "checks": [
+    {
+      "rule_id": "DOC-001",
+      "status": "pass"
+    },
+    {
+      "rule_id": "DOC-002",
+      "status": "review_required",
+      "note": "PDF 표 구조 및 읽기 순서 수동 검토 필요"
+    },
+    {
+      "rule_id": "CHK-001",
+      "status": "pass"
+    },
+    {
+      "rule_id": "CHK-002",
+      "status": "pass"
+    },
+    {
+      "rule_id": "IMG-001",
+      "status": "review_required",
+      "note": "후보 라벨(Cat) 학습 승인 보류"
+    },
+    {
+      "rule_id": "REC-001",
+      "status": "pass"
+    }
+  ]
+}

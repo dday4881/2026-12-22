@@ -1,0 +1,9 @@
+﻿id,file,kind,bytes,sha256,source_url,usage_review,required,status,error
+pdf,biber.pdf,pdf,273882,c2c7761b8337424babbbdee777be8dd190ba110b2ccbe2b70f4cc5ac3d1d4b34,https://ctan.org/pkg/biber,original_distribution,True,review_required,
+html,nginx_index.html,html,615,fb47468a2cd3953c7131431991afcc6a2703f14640520102eea0a685a7e8d6de,https://nginx.org/en/download.html,original_distribution,True,review_required,
+excel,iris_measurements.xlsx,excel,6982,ac1ac32fe3069369f15fd19dde68d03e1465e5932666de29395b263c12154568,https://archive.ics.uci.edu/dataset/53/iris,derived,True,review_required,
+image,chelsea.png,image,240512,596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb,https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea,original_distribution,True,review_required,
+signal,wave4.dat,signal,25600,ec3f4766f9bf98511cf419234de4e5bccadee054a9ebb38df6cbfa56e0d1709d,licenses/TEACHING.md,teaching_generated,False,review_required,
+phantom,phantom.raw.gz,phantom,2969,2a6a08dcff6e073fe184dedb20b79f9dc03e3f2775760dccf5d56a9eaa6d7df4,licenses/TEACHING.md,teaching_generated,False,review_required,
+dicom,phantom_sc.dcm,dicom,131944,3dd53657e2246a8db037f93777ce644fe42e7545d112207455934063527830be,licenses/TEACHING.md,teaching_generated,False,review_required,
+video,motion.mp4,video,507210,241ebc25f97438fb32b1960aef57f85b463eaa1850c3f3eb13d1cde90b5f01e5,licenses/TEACHING.md,teaching_generated,False,review_required,

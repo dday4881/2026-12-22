@@ -1,0 +1,49 @@
+{
+  "stage": 7,
+  "status": "completed",
+  "fingerprint": "c2aaecfbc661363ce084a78d5d61e1d58a008e033d55c607cc7c74eee2c701a5",
+  "started_at": "2026-12-16T07:25:09.121631+00:00",
+  "dependencies": {
+    "2": "61c2a4c9ecc4fb5466bcdb833794ab43e0d4470fdf46cfca5129d6451831f031",
+    "3": "4ef878af1f2fb6f4f21b54319d5e8be3b554189ccc40e1d6e33cc0acbf1d5b92",
+    "4": "3fc1504968764739c9efd19fcb4e8ed03cc132f652f9416534c0834fe2464f1d",
+    "5": "6a1081e287e4d3709d52d5aa585891ea1e4d915b598cbd55dba53f52193339fc",
+    "6": "0c634163e0a52d42082f7ac0b8222e2cb933b37011776f883d775472d48a8f13"
+  },
+  "errors": [],
+  "label_review_sha256": "02d2d4149982117b6650e2d23fdb88987063b486ac9c818789fd2541a6b483b2",
+  "result": {
+    "pdf_pages": 58,
+    "html_documents": 1,
+    "document_records": 59,
+    "chunks": 427,
+    "table_rows": 41,
+    "excel_rows": 150,
+    "images": 1,
+    "classes": 1,
+    "label_candidates": 1,
+    "empty_chunks": 0,
+    "trace_errors": 0,
+    "raw_unchanged": true,
+    "status": "review_required",
+    "training_approved": false,
+    "chunk_size": 350,
+    "overlap": 50,
+    "errors": [],
+    "review": [
+      "PDF 읽기 순서·표 의미 확인",
+      "원천 이용조건 및 활용 승인",
+      "라벨/데이터셋 충분성 확인",
+      "OCR·합성 신호·DICOM·영상은 별도 시연, 대표 통합 데이터 제외"
+    ],
+    "ocr_demo_status": "not_run"
+  },
+  "outputs": {
+    "chunks.jsonl": "de8b314e6d79c6b7bea703d5df3e17a83d086f7b7c066092dee11d84e2e58dc2",
+    "documents.jsonl": "127a6dbff822917207a5db44da1f0442c8cbce767af2a04ddde972e70f7ee7e8",
+    "figures/chunk_lengths.png": "945e0bf330f4f4c2d089a80eed8e25c6a4ede081646039ac0dc3541869db8ec4",
+    "quality_report.json": "7408bc718b0ab040d67be0db0d0f75bf16c55e78e1847bf3488b9b53fa4983fc",
+    "validation_results.csv": "c0e5ce322d9c783324ab7599d3fb326c5c9a4292a89a249ce0d1265053835cdc"
+  },
+  "finished_at": "2026-12-16T07:25:09.224764+00:00"
+}

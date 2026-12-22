@@ -1,0 +1,37 @@
+{
+  "file_name": "book_image.jpg",
+  "format": "JPEG",
+  "mode": "RGB",
+  "width": 2252,
+  "height": 4000,
+  "ocr_engine": "Windows.Media.Ocr",
+  "used_language": "ko",
+  "available_languages": [
+    "ko"
+  ],
+  "ocr_status": "extracted",
+  "text": "-- 十 20k),\nN=20\n그림 4-1 이산시간 주기신호와 기본주기\n이한시간 주기신호 x(n)의 DTFS는 기본주기 N에 대해 식 (4-2)와 같이 나타낸다\nk=0,士1,•\nn=0, 土1,•\n식 (4-2)와 식 (4-3)은 이산시간 주기신호의 DTFS 쌍이다,\n- 다음과 같은 이산시간 주기신호 기(n)의 DTFS를 구하시오,\n1\n위 신호에서 기본주기는 이다 따라서 PTES는 다음 식과 같다;\nN—I\nx(k)= 2 x(n)e-JTnk\n여기서 {x(k), k=0士1,•••}을 DTFS 계수라 하며, 식 (4-3)과 같이 주어진다. 이 식은\nDTFS 역변환(IDTFS)이다.\nN—I\nx(n) =- 2 x(k)ejNkn\n(4-2)\n(4-3)\nchapter04 이산 푸리에변흰\n2",
+  "line_count": 20,
+  "lines": [
+    "-- 十 20k),",
+    "N=20",
+    "그림 4-1 이산시간 주기신호와 기본주기",
+    "이한시간 주기신호 x(n)의 DTFS는 기본주기 N에 대해 식 (4-2)와 같이 나타낸다",
+    "k=0,士1,•",
+    "n=0, 土1,•",
+    "식 (4-2)와 식 (4-3)은 이산시간 주기신호의 DTFS 쌍이다,",
+    "- 다음과 같은 이산시간 주기신호 기(n)의 DTFS를 구하시오,",
+    "1",
+    "위 신호에서 기본주기는 이다 따라서 PTES는 다음 식과 같다;",
+    "N—I",
+    "x(k)= 2 x(n)e-JTnk",
+    "여기서 {x(k), k=0士1,•••}을 DTFS 계수라 하며, 식 (4-3)과 같이 주어진다. 이 식은",
+    "DTFS 역변환(IDTFS)이다.",
+    "N—I",
+    "x(n) =- 2 x(k)ejNkn",
+    "(4-2)",
+    "(4-3)",
+    "chapter04 이산 푸리에변흰",
+    "2"
+  ]
+}

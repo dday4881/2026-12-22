@@ -1,0 +1,23 @@
+{
+  "stage": 3,
+  "status": "completed",
+  "fingerprint": "564bd9e19f5af5e5faaeb4d1b7dfb99f3100cbe7c6a75b8d78ac0b124d5def98",
+  "started_at": "2026-12-16T07:25:20.923132+00:00",
+  "dependencies": {
+    "1": "85d1c1c304efda4ab2f21b461e254a4ca7263a9e1b6611f59c87438d75019a6e"
+  },
+  "errors": [],
+  "result": {
+    "excel_rows": 150,
+    "html_documents": 1,
+    "note": "수식의 캐시값/병합 레이아웃은 별도 검토; 일반 표만 레코드화"
+  },
+  "outputs": {
+    "excel_records.jsonl": "26c746d0b286de295ee8cc9504c37947482529a46a91f0312a67f9222428b272",
+    "html_document.json": "48005362ea6e903224d42d84ec70dbc74a60d55022ef87c015b27a6a710139e1",
+    "html_documents.jsonl": "ab072956e0be0097776ae138bed7730825ef8488ffa8852b0717eda91b223c3d",
+    "report_layout_profile.json": "35fa478f8b45ca0e7736261bce3e98b5411d56f4eaf01e4363fe4601361d0d8a",
+    "sheet_profile.json": "c4ced8268398855ff4aed4230e44344ca4f643a3a6dbf538562c1576bcc4ed4b"
+  },
+  "finished_at": "2026-12-16T07:25:21.051816+00:00"
+}

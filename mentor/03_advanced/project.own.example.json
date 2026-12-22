@@ -1,0 +1,17 @@
+{
+  "level": "advanced",
+  "include_defaults": true,
+  "extra_sources": [
+    {
+      "path": "approved_report.pdf",
+      "source_url": "작성: 실제 출처 URL",
+      "license": "작성: 실제 이용조건",
+      "usage_review": "review_required"
+    }
+  ],
+  "chunk_size": 350,
+  "overlap": 50,
+  "image_size": 224,
+  "image_mode": "pad",
+  "ocr_mode": "auto"
+}

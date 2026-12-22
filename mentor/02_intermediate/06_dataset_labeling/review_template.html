@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동물 사진 검수표 · 12월 22일</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:2rem;max-width:1320px;background:#f3f6fa;font:16px/1.5 "Malgun Gothic",sans-serif;color:#192c42}
+h1{margin:0;font-size:28px}small{color:#036c68;font-weight:bold}nav{position:sticky;top:0;background:#f3f6fa;padding:.8rem 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button,select,input{font:inherit;border-radius:7px;border:1px solid #bdd0e0;padding:7px;background:white;max-width:100%}button{cursor:pointer;background:#18354c;color:white}button:disabled{opacity:.45}#save{background:#076962;margin-left:auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}article{border:1px solid #d9e1e8;background:white;border-radius:12px;padding:12px;display:grid;gap:9px}img{width:100%;height:175px;object-fit:contain;background:#102332;border-radius:6px}span{font-size:14px;overflow-wrap:anywhere}input{width:100%}</style>
+<small>DAY 03　 /　6교시</small><h1>사진과 라벨 대조</h1><p>사진을 누르면 원본을 확인할 수 있습니다. 여러 동물이나 가림이 있으면 보류하고 근거를 적으세요. 새로 고침 전에 기록을 저장하세요. 학습 승인과 원천 데이터는 바뀌지 않습니다.</p>
+<nav><select id="kind" aria-label="분류 선택"><option value="">모든 클래스</option></select><button id="back">이전</button><b id="page"></b><button id="next">다음</button><span id="status"></span><button id="save">검수 기록 저장</button></nav><main id="cards"></main>
+<script>const data=/*DATA*/[], $=id=>document.getElementById(id), notes=data.map(([src,label,class_id,path])=>({path,label,class_id,decision:'미검수',reason:''}))
+let pos=0;for(const label of new Set(data.map(r=>r[1])))$('kind').add(new Option(label,label))
+function tally(){$('status').textContent='기록 '+notes.filter(x=>x.decision!=='미검수').length+' / '+data.length+'장'}
+function paint(){
+let subset=data.map((r,i)=>i).filter(i=>!$('kind').value||data[i][1]===$('kind').value)
+$('back').disabled=pos===0;$('next').disabled=pos+12>=subset.length;$('page').textContent=(pos/12+1)+' / '+Math.ceil(subset.length/12)+'쪽 · '+subset.length+'장';$('cards').replaceChildren()
+for(let i of subset.slice(pos,pos+12)){let [url,l,id,path]=data[i], box=document.createElement('article')
+box.innerHTML='<a target="_blank"><img></a><strong></strong><span></span><select aria-label="검수 판정"><option>미검수</option><option>일치</option><option>보류</option><option>제외 제안</option></select><input aria-label="판단 근거" placeholder="판단 근거">'
+let [a,b,c,s,t]=box.children;a.href=url;a.firstChild.src=url;a.firstChild.alt=l;b.textContent=id+' / '+l;c.textContent=path.split('/').pop();s.value=notes[i].decision;t.value=notes[i].reason;s.onchange=()=>{notes[i].decision=s.value;tally()};t.oninput=()=>notes[i].reason=t.value;$('cards').append(box)}tally()}
+$('kind').onchange=()=>{pos=0;paint()};$('back').onclick=()=>{pos-=12;paint()};$('next').onclick=()=>{pos+=12;paint()};$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({training_approved:false,reviews:notes},null,2)],{type:'application/json'}));a.download='review_notes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};paint()</script></html>
