@@ -1,2 +1,2 @@
-# 2026-12-22
-Data Refine Test and Report Result of Data
+21일 데이터를 main에
+22일 데이터를 22일 폴더에 보관하였습니다.
